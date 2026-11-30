@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://feijoegkjleirfzbumnk.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Recuperar senha — Bilheteria</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f8f7f1;color:#233b33}header{background:#173f35;color:#fff;padding:24px}header strong{display:block;letter-spacing:1px;color:#f4d78c;font-size:12px}header h1{font-size:24px;margin:8px 0}main{max-width:510px;margin:auto;padding:24px 16px}section{background:#fff;border:1px solid #dce4df;border-radius:12px;padding:22px}label{display:block;font-weight:600;margin:15px 0 5px}input,button{display:block;width:100%;font:inherit;padding:12px;border-radius:8px}input{border:1px solid #b9c5be}button{margin-top:16px;border:0;background:#21765e;color:#fff;font-weight:650;cursor:pointer}button:disabled{opacity:.6}p{margin:8px 0 16px}a{color:#21765e}small{color:#596760}#message{white-space:pre-line;overflow-wrap:anywhere}[hidden]{display:none!important}</style></head><body><header><strong>TEATRO MUSICAL · NILTON MACHADO</strong><h1>Recuperar senha do painel</h1></header><main><section id="request"><h2>Esqueceu sua senha?</h2><p>Informe o e-mail que você usa para acessar o painel administrativo.</p><form id="requestForm"><label for="email">E-mail cadastrado</label><input id="email" type="email" autocomplete="email" required maxlength="254"><button id="send" type="submit">Enviar link de recuperação</button></form></section><section id="reset" hidden><h2>Crie uma nova senha</h2><p>Escolha uma senha exclusiva de pelo menos 12 caracteres.</p><form id="resetForm"><label for="password">Nova senha</label><input id="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"><label for="confirm">Confirme a nova senha</label><input id="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128"><button id="save" type="submit">Salvar nova senha</button></form></section><p id="message" role="status" aria-live="polite"></p><p><a href="./admin.html">Voltar ao painel administrativo</a></p></main><script>
+"use strict";
+const BASE="https://feijoegkjleirfzbumnk.supabase.co",PUB="sb_publishable_pzytAyOPleWQVrTnzg22ew_qAcIgVQu",REDIRECT="https://escolalegalbrasil.github.io/edulegal-testes/bilheteria/recuperar-senha.html";
+const $=id=>document.getElementById(id);
+const message=s=>{$("message").textContent=s};
+let recoveryToken=null,busy=false;
+const params=new URLSearchParams(location.hash.slice(1));
+const raw=params.get("access_token");
+const recovery=params.get("type")==="recovery"&&typeof raw==="string"&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(raw)&&raw.length<8192;
+const linkError=params.has("error")||params.has("error_code");
+if(location.hash||location.search)history.replaceState(null,"",REDIRECT);
+async function api(path,method,body,token){const headers={apikey:PUB,"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;return fetch(BASE+"/auth/v1/"+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(20000)})}
+if(linkError)message("O link está expirado ou já foi utilizado. Solicite um novo.");
+if(recovery){
+ $("request").hidden=true;
+ (async()=>{try{const r=await api("user","GET",undefined,raw);if(!r.ok)throw Error();recoveryToken=raw;$("reset").hidden=false;message("");$("password").focus()}catch{$("request").hidden=false;message("Não foi possível validar o link. Solicite uma nova recuperação.")}})();
+}
+$("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(busy||!$("requestForm").reportValidity())return;busy=true;$("send").disabled=true;message("Solicitando recuperação…");try{
+const r=await api("recover?redirect_to="+encodeURIComponent(REDIRECT),"POST",{email:$("email").value.trim()});
+if(r.ok)message("Se o e-mail estiver cadastrado, você receberá um link de recuperação. Confira também o spam. Não encaminhe esse link a ninguém.");
+else if(r.status===429)message("Muitas solicitações. Utilize o último e-mail recebido ou tente novamente mais tarde.");
+else message("Não foi possível enviar a solicitação. Confira a configuração de e-mail do Supabase.");
+}catch{message("Não foi possível conectar ao serviço. Tente novamente.")}finally{busy=false;$("send").disabled=false}});
+$("resetForm").addEventListener("submit",async e=>{e.preventDefault();if(busy||!recoveryToken||!$("resetForm").reportValidity())return;const password=$("password").value;if(password!==$("confirm").value){message("As senhas não coincidem.");return}busy=true;$("save").disabled=true;message("Salvando…");try{
+const r=await api("user","PUT",{password},recoveryToken);
+if(!r.ok){message(r.status===401?"O link expirou. Solicite uma nova recuperação.":"Não foi possível salvar. Escolha uma senha forte e diferente da anterior.");return;}
+try{await api("logout?scope=global","POST",undefined,recoveryToken)}catch{}
+recoveryToken=null;$("reset").hidden=true;message("Senha atualizada com sucesso. Volte ao painel e entre com sua nova senha.");
+}catch{message("Não foi possível confirmar a alteração. Volte ao painel e tente entrar com a nova senha antes de solicitar outro link.")}finally{$("password").value=$("confirm").value="";busy=false;$("save").disabled=false}});
+</script></body></html>
