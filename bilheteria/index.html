@@ -16,6 +16,8 @@
 .guest{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px;align-items:end;padding:13px 0;border-top:1px solid var(--line)}.guest label{font-size:12px}.guest input,.guest select{min-width:0;padding:10px}.guest select{font-size:15px}.guest-top{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:-3px}.remove{padding:4px 6px;border:none;background:transparent;color:var(--error);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .btn{border:none;border-radius:10px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;gap:6px;text-align:center;text-decoration:none}.primary{background:var(--green);color:white}.primary:hover:not(:disabled){background:#174b3a}.secondary{background:transparent;border:1px solid #a9b9ae;color:var(--green)}.wide{width:100%}.add{margin-top:9px}.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:5px 0 15px}.summary span{display:block;font-size:13px;color:var(--muted)}.summary strong{font-size:29px;letter-spacing:-.045em}.summary .right{text-align:right}.agreement{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;margin:14px 0 18px}.agreement input{width:19px;min-height:19px;height:19px;margin-top:3px;flex:none;accent-color:var(--green)}.note{padding:11px 13px;background:#f1f4ed;border-radius:8px;font-size:13px;color:var(--muted);margin:12px 0}.message{padding:13px 14px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;background:var(--white);font-size:14px}.message.error{color:var(--error);border-color:#e7bbb1;background:#fff2ee}.message.good{color:var(--green);border-color:#b7d2bd;background:var(--soft)}.receipt-title{font-size:23px!important}.receipt-status{font-weight:700;color:var(--green)}.receipt-status.pending{color:#775a17}.receipt-status.problem{color:var(--error)}.receipt-amount{font-size:34px;letter-spacing:-.05em;font-weight:700;margin:0 0 10px}.button-stack{display:grid;gap:9px;margin:12px 0}.receipt-link{font-size:13px;text-align:center;display:block;margin:12px 0}.footer{text-align:center;font-size:12px;color:var(--muted);padding:5px 18px 35px}.footer strong{color:var(--ink)}.subtle{font-size:12px;color:var(--muted)}.spaced{margin-top:15px}.center{text-align:center}
 @media(max-width:380px){.panel{padding:15px}.wrap{padding-left:13px;padding-right:13px}.main{padding-top:17px}.hero{padding-top:27px;padding-bottom:31px}.guest{grid-template-columns:minmax(0,1fr) 99px}.quota{white-space:normal}}
+
+#ticketQR{display:block;width:220px;max-width:100%;margin:12px auto}#ticketCode{font-size:12px;overflow-wrap:anywhere;font-family:monospace}#ticketGuests{padding-left:22px}#ticket{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}#ticket h3{font-size:18px}@media print{.test-strip,.footer,#notice,#pixBox,#checkPayment,#copyReceipt,#receiptHint,#backFamily,#retryTicket,#printTicket,#copyTicketCode{display:none!important}body{background:white}.hero{padding:10px;background:white;color:black;border-bottom:1px solid #aaa}.hero *{color:black!important}.panel{border:none;padding:0}.main{padding:10px}#ticket{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -55,7 +57,7 @@
 <p id="paymentInfo" class="small"></p>
 <div id="pixBox" hidden><img id="pixQR" alt="QR Code para pagamento Pix" style="display:block;width:220px;max-width:100%;margin:12px auto" hidden><label for="pix">Pix copia e cola</label><textarea id="pix" readonly spellcheck="false"></textarea><div class="button-stack"><button id="copyPix" class="btn secondary wide" type="button">Copiar código Pix</button></div><p class="small">Abra seu banco e confira o destinatário e o valor antes de pagar. Você também pode ler o QR Code, quando disponível.</p></div>
 <div class="button-stack"><button id="checkPayment" type="button" class="btn primary wide">Consultar pagamento</button><button id="copyReceipt" type="button" class="btn secondary wide">Copiar link para acompanhar o pedido</button></div>
-<p id="receiptHint" class="subtle">Guarde o link para acompanhar este pedido. Ele é pessoal; não o compartilhe com outros compradores.</p>
+<section id="ticket" hidden><h3>Ingresso digital para a portaria</h3><p class="small">Um QR Code identifica este pedido e todos os convidados abaixo. A equipe conferirá os nomes e o pagamento na entrada.</p><p id="ticketMessage" class="small" role="status"></p><img id="ticketQR" alt="QR Code do ingresso digital" hidden><p id="ticketCode"></p><ul id="ticketGuests"></ul><div class="button-stack"><button id="retryTicket" class="btn secondary wide" type="button" hidden>Carregar ingresso digital</button><button id="copyTicketCode" class="btn secondary wide" type="button" hidden>Copiar código do ingresso</button><button id="printTicket" class="btn secondary wide" type="button" hidden>Imprimir ou salvar ingresso em PDF</button></div></section><p id="receiptHint" class="subtle">Guarde o link para acompanhar este pedido. Ele é pessoal; não o compartilhe com outros compradores.</p>
 <a id="backFamily" class="receipt-link" href="#" hidden>Voltar à bilheteria</a>
 </section>
 </main>
@@ -63,6 +65,7 @@
 <script>
 "use strict";
 const API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-api-producao";
+const TICKET_API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-ingresso";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const $=id=>document.getElementById(id);
 const money=cents=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(cents/100);
@@ -119,6 +122,27 @@ function orderUrl(id,token){const url=new URL(location.href);url.hash=new URLSea
 function familyUrl(){const url=new URL(location.href);url.hash="";url.search="";return url.href}
 function returnToCode(){stopPoll();history.replaceState(null,"",familyUrl());location.reload()}
 function captureDraft(){return {action:"purchase",invite,request_id:crypto.randomUUID(),buyer_name:$("buyerName").value.trim(),buyer_email:$("buyerEmail").value.trim(),full_guests:guestRows.filter(x=>x.sel.value==="full").map(x=>x.input.value.trim()),half_guests:guestRows.filter(x=>x.sel.value==="half").map(x=>x.input.value.trim())}}
+let ticketLoadedFor=null,ticketLoading=false,ticketCode="";
+async function loadTicket(){
+ if(current?.status!=="paid"||ticketLoading||ticketLoadedFor===current.order_id)return;
+ const id=current.order_id,token=current.status_token;
+ ticketLoading=true;$("ticket").hidden=false;$("ticketMessage").textContent="Carregando ingresso digital…";$("retryTicket").hidden=true;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+ const r=await fetch(TICKET_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"receipt",order_id:id,status_token:token}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:controller.signal});
+ const t=await r.json();if(current?.order_id!==id||current?.status!=="paid")return;
+ if(!t.ok||!/^BH3:[0-9a-f-]{36}$/i.test(t.ticket_code)||!/^data:image\/gif;base64,[A-Za-z0-9+/=]+$/.test(t.qr)||!Array.isArray(t.full_guests)||!Array.isArray(t.half_guests))throw Error("ticket");
+ $("ticketQR").src=t.qr;$("ticketQR").hidden=false;ticketCode=t.ticket_code;$("ticketCode").textContent=t.ticket_code;
+ $("ticketGuests").replaceChildren();
+ for(const [list,label] of [[t.full_guests,"Inteira"],[t.half_guests,"Meia-entrada"]])for(const name of list){const li=document.createElement("li");li.textContent=name+" — "+label;$("ticketGuests").append(li)}
+ $("ticketMessage").textContent="Pagamento confirmado. Apresente o QR Code ou informe os nomes na portaria.";
+ $("copyTicketCode").hidden=$("printTicket").hidden=false;ticketLoadedFor=id;
+ }catch{if(current?.order_id===id&&current?.status==="paid"){$("ticketMessage").textContent="Não foi possível carregar o QR agora. Seu pagamento continua confirmado e os nomes estão na lista nominal.";$("retryTicket").hidden=false}}
+ finally{clearTimeout(timer);ticketLoading=false}
+}
+$("retryTicket").addEventListener("click",loadTicket);
+$("copyTicketCode").addEventListener("click",()=>{if(ticketCode)copyText(ticketCode)});
+$("printTicket").addEventListener("click",()=>{if(current?.status==="paid"&&ticketLoadedFor===current.order_id)window.print()});
 function renderReceipt(data){
  const prevStatus=current?.status;
  current={...current,...data};
@@ -146,6 +170,7 @@ function renderReceipt(data){
  $("backFamily").hidden=!terminal.has(s)||s==="review";
  $("backFamily").href=familyUrl();
  if(terminal.has(s))stopPoll();else startPoll();
+ if(s==="paid"){ $("ticket").hidden=false; if(ticketLoadedFor!==current.order_id&&!ticketLoading)void loadTicket(); }else{$("ticket").hidden=true;$("ticketQR").removeAttribute("src");$("ticketQR").hidden=true;$("ticketGuests").replaceChildren();$("ticketCode").textContent="";ticketLoadedFor=null;ticketCode="";$("copyTicketCode").hidden=$("printTicket").hidden=true;}
  if(prevStatus!==s&&s==="paid")title.focus({preventScroll:true});
 }
 function openReceipt(data){
