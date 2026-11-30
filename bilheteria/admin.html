@@ -19,7 +19,7 @@
 <p id="notice" class="status" role="status" aria-live="polite" hidden></p>
 <section id="login" class="panel login">
 <h2>Acesso administrativo</h2><p class="muted">Apenas o responsável autorizado pode visualizar os dados dos compradores e convidados.</p>
-<form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn" type="submit" class="btn wide">Entrar</button></form>
+<form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required maxlength="254"></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><div id="confirmField" class="field" hidden><label for="confirmPassword">Confirme sua nova senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" disabled></div><p id="signupHint" class="muted" hidden>Crie uma senha de pelo menos 12 caracteres, diferente da senha de seu e-mail. A criação da conta não dá permissão administrativa automaticamente.</p><button id="loginBtn" type="submit" class="btn wide">Entrar</button></form><button id="firstAccess" type="button" class="btn secondary wide" style="margin-top:10px">Primeiro acesso — criar minha conta</button>
 <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
 <button id="demo" class="btn secondary wide" type="button">Visualizar demonstração</button><p class="muted" style="text-align:center;margin:10px 0 0">A demonstração usa apenas nomes e valores fictícios.</p>
 </section>
@@ -61,7 +61,17 @@ let token=null,snapshot=null,isDemo=false,busy=false,loadedAt=null;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(text,fn,cls="btn secondary small"){const n=el("button",text,cls);n.type="button";n.addEventListener("click",fn);return n}
 function msg(text,kind=""){const n=$("notice");n.textContent=text;n.hidden=!text;n.className="status"+(kind?" "+kind:"")}
-function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v}
+let signupMode=false;
+function setSignupMode(enabled){
+ signupMode=enabled;$("confirmField").hidden=!enabled;$("confirmPassword").disabled=!enabled;$("confirmPassword").required=enabled;
+ $("password").autocomplete=enabled?"new-password":"current-password";
+ $("password").minLength=enabled?12:0;$("password").maxLength=128;
+ $("signupHint").hidden=!enabled;
+ $("loginBtn").textContent=enabled?"Criar minha conta":"Entrar";
+ $("firstAccess").textContent=enabled?"Voltar ao login":"Primeiro acesso — criar minha conta";
+ $("password").value="";$("confirmPassword").value="";
+}
+function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v;$("firstAccess").disabled=v;$("email").readOnly=v;$("password").readOnly=v;$("confirmPassword").readOnly=v}
 function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
 async function fetchJSON(url,opts){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(url,{...opts,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
 async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
@@ -126,7 +136,29 @@ function render(){
  renderFamilies();renderOrders();renderDoor();
 }
 async function load(){if(isDemo){snapshot=sample();render();return}const r=await admin({action:"snapshot"});snapshot=r.data;render()}
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;setBusy(true);msg("Entrando…");try{const r=await fetchJSON(BASE+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});$("password").value="";if(r.status!==200||typeof r.data?.access_token!=="string"){msg("E-mail ou senha inválidos, ou acesso indisponível.","error");return}token=r.data.access_token;isDemo=false;await load();msg("")}catch(e){msg(authMessage(e.message),"error")}finally{setBusy(false)}});
+$("firstAccess").addEventListener("click",()=>{if(busy)return;setSignupMode(!signupMode);msg("")});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy)return;
+ if(!$("loginForm").reportValidity())return;
+ const email=$("email").value.trim(),password=$("password").value,creating=signupMode;
+ if(creating&&(password.length<12||password!==$("confirmPassword").value)){msg("Escolha uma senha de pelo menos 12 caracteres e confirme-a corretamente.","error");return}
+ setBusy(true);msg(creating?"Criando sua conta…":"Entrando…");
+ try{
+  if(creating){
+   const r=await fetchJSON(BASE+"/auth/v1/signup",{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+   if(r.status<200||r.status>=300){msg("Não foi possível criar a conta. Confira o e-mail ou tente entrar se já possui cadastro.","error");return}
+   setSignupMode(false);
+   msg("Solicitação de cadastro concluída. Se receber um e-mail de confirmação, confirme seu endereço. Depois, avise a organização para habilitar seu acesso administrativo.","good");
+   return;
+  }
+  const r=await fetchJSON(BASE+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+  if(r.status!==200||typeof r.data?.access_token!=="string"){
+   msg(r.data?.error_code==="email_not_confirmed"?"Confirme seu e-mail antes de entrar.":"E-mail ou senha inválidos, ou acesso indisponível.","error");return;
+  }
+  token=r.data.access_token;isDemo=false;await load();msg("");
+ }catch(e){msg(authMessage(e.message),"error")}
+ finally{$("password").value="";$("confirmPassword").value="";setBusy(false)}
+});
 $("demo").addEventListener("click",()=>{isDemo=true;token=null;snapshot=sample();msg("");tab("overview");render()});
 $("refresh").addEventListener("click",async()=>{if(busy)return;setBusy(true);try{await load();msg("Painel atualizado.","good")}catch(e){msg(authMessage(e.message),"error")}finally{setBusy(false)}});
 $("logout").addEventListener("click",async()=>{const old=token;reset();msg("");if(old)try{await fetchJSON(BASE+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:PUB,Authorization:"Bearer "+old}})}catch{}});
