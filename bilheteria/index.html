@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://feijoegkjleirfzbumnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://feijoegkjleirfzbumnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#142c28">
 <title>Bilheteria · Teatro Musical – Nilton Machado</title>
 <style>
@@ -20,13 +20,13 @@
 </head>
 <body>
 <header class="hero"><div class="wrap"><p class="brand">Teatro Musical – Nilton Machado</p><p class="eyebrow">Bilheteria · 2026</p><h1>Histórias de Herói 3</h1><p class="subtitle">O Despertar dos Esquecidos</p><p class="details">Sábado, 12 de dezembro de 2026 · 19h<br>Teatro Maria Monteiro</p></div></header>
-<div class="test-strip"><strong>Ambiente de teste.</strong> Não use dados reais nem faça pagamentos. A confirmação é simulada.</div>
+<div class="test-strip"><strong>Bilheteria oficial.</strong> Pagamento por Pix via Mercado Pago.</div>
 <main class="wrap main">
 <div id="notice" class="message" role="status" aria-live="polite" hidden></div>
-<section id="codePanel" class="panel" hidden><h2>Bem-vindos à bilheteria!</h2><p class="small">Digite o código que a organização enviou à sua família. O mesmo código pode ser compartilhado com os seus convidados, respeitando o limite de 10 ingressos por família.</p><form id="codeForm"><div class="field"><label for="familyCode">Código da família</label><input id="familyCode" type="text" maxlength="18" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" style="text-transform:uppercase;letter-spacing:.12em"></div><button id="codeSubmit" class="btn primary wide spaced" type="submit">Continuar</button></form><p class="subtle spaced">Não recebeu o código? Solicite-o à organização ou à família que o convidou.</p></section>
+<section id="codePanel" class="panel" hidden><h2>Bem-vindos à bilheteria!</h2><p class="small">Digite o código que a organização enviou à sua família. O mesmo código pode ser compartilhado com os seus convidados. Na primeira etapa, cada família tem uma cota de 10 ingressos. Na segunda etapa, a organização poderá liberar os lugares restantes.</p><form id="codeForm"><div class="field"><label for="familyCode">Código da família</label><input id="familyCode" type="text" maxlength="18" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" style="text-transform:uppercase;letter-spacing:.12em"></div><button id="codeSubmit" class="btn primary wide spaced" type="submit">Continuar</button></form><p class="subtle spaced">Não recebeu o código? Solicite-o à organização ou à família que o convidou.</p></section>
 <div id="checkout" hidden>
 <div class="prices"><div class="price"><span>Inteira</span><strong id="priceFull">R$ 50,00</strong></div><div class="price"><span>Meia-entrada</span><strong id="priceHalf">R$ 25,00</strong></div></div>
-<section class="panel family"><div><h2 id="familyName">Sua família</h2><p class="small">Limite de 10 ingressos por família.</p></div><div style="text-align:right"><span id="remaining" class="quota">— disponíveis</span><button id="changeFamily" class="remove" style="display:block;margin:8px 0 0 auto" type="button">Trocar família</button></div></section>
+<section class="panel family"><div><h2 id="familyName">Sua família</h2><p class="small" id="quotaText">Limite de 10 ingressos por família.</p></div><div style="text-align:right"><span id="remaining" class="quota">— disponíveis</span><button id="changeFamily" class="remove" style="display:block;margin:8px 0 0 auto" type="button">Trocar família</button></div></section>
 <form id="purchaseForm" novalidate>
 <fieldset id="purchaseFields" style="padding:0;border:0;margin:0;min-width:0">
 <section class="panel"><div class="step"><span>1</span><h2>Quem está comprando?</h2></div>
@@ -41,8 +41,8 @@
 <section class="panel"><div class="step"><span>3</span><h2>Confira e pague</h2></div><p class="small">O pagamento será por Pix, processado pelo Mercado Pago.</p>
 <div class="summary"><div><span id="countSummary">1 ingresso</span><span id="typeSummary">1 inteira</span></div><div class="right"><span>Total</span><strong id="total">R$ 50,00</strong></div></div>
 <label class="agreement" for="agree"><input id="agree" type="checkbox" required><span>Conferi os nomes e tipos de ingresso. Sei que a compra só será confirmada após a aprovação do pagamento.</span></label>
-<button id="buy" class="btn primary wide" type="submit">Gerar Pix de teste</button>
-<p class="subtle center spaced">A lista nominal será utilizada para organizar a entrada no teatro.</p>
+<button id="buy" class="btn primary wide" type="submit">Gerar Pix</button>
+<p class="subtle center spaced">Os nomes dos convidados serão utilizados na lista nominal de entrada. Seu e-mail será utilizado para identificar e comunicar informações sobre a compra.</p>
 </section>
 </fieldset>
 </form>
@@ -53,30 +53,30 @@
 <p id="paymentStatus" class="receipt-status" role="status" aria-live="polite"></p>
 <p id="receiptAmount" class="receipt-amount"></p>
 <p id="paymentInfo" class="small"></p>
-<div id="pixBox" hidden><label for="pix">Pix copia e cola de teste</label><textarea id="pix" readonly spellcheck="false"></textarea><div class="button-stack"><button id="copyPix" class="btn secondary wide" type="button">Copiar código Pix de teste</button></div><p class="small">Não cole este código no aplicativo do banco. O ambiente de testes simula a aprovação.</p></div>
+<div id="pixBox" hidden><img id="pixQR" alt="QR Code para pagamento Pix" style="display:block;width:220px;max-width:100%;margin:12px auto" hidden><label for="pix">Pix copia e cola</label><textarea id="pix" readonly spellcheck="false"></textarea><div class="button-stack"><button id="copyPix" class="btn secondary wide" type="button">Copiar código Pix</button></div><p class="small">Abra seu banco e confira o destinatário e o valor antes de pagar. Você também pode ler o QR Code, quando disponível.</p></div>
 <div class="button-stack"><button id="checkPayment" type="button" class="btn primary wide">Consultar pagamento</button><button id="copyReceipt" type="button" class="btn secondary wide">Copiar link para acompanhar o pedido</button></div>
 <p id="receiptHint" class="subtle">Guarde o link para acompanhar este pedido. Ele é pessoal; não o compartilhe com outros compradores.</p>
 <a id="backFamily" class="receipt-link" href="#" hidden>Voltar à bilheteria</a>
 </section>
 </main>
-<footer class="footer"><strong>Teatro Musical – Nilton Machado</strong><br>Bilheteria experimental · Sem pagamento real</footer>
+<footer class="footer"><strong>Teatro Musical – Nilton Machado</strong><br>Bilheteria oficial · Pagamento via Mercado Pago</footer>
 <script>
 "use strict";
-const API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-api-teste";
+const API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-api-producao";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const $=id=>document.getElementById(id);
 const money=cents=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(cents/100);
 const terminal=new Set(["paid","expired","canceled","failed","refunded","review"]);
-const errors={invalid_code:"Código inválido ou ainda não habilitado. Confira o código da sua família.",invalid_link:"Não foi possível identificar sua família. Confira o código com a organização.",sales_closed:"As vendas ainda não estão abertas ou foram encerradas.",quota_exceeded:"A quantidade solicitada ultrapassa o saldo disponível para sua família.",invalid_input:"Confira o nome, e-mail e dados de cada convidado.",invalid_guests:"Confira os nomes dos convidados.",request_conflict:"Este pedido já existe com dados diferentes. Não faça outro pagamento; entre em contato com a organização.",payment_unavailable_retry:"Não conseguimos concluir a comunicação com o Mercado Pago. Tente recuperar o mesmo pedido.",payment_review:"Seu pedido precisa de uma conferência. Não faça outro pagamento.",order_not_found:"Não encontramos este pedido. Confira o link de acompanhamento.",database_unavailable:"A bilheteria está temporariamente indisponível. Tente novamente."};
+const errors={invalid_code:"Código inválido ou ainda não habilitado. Confira o código da sua família.",invalid_link:"Não foi possível identificar sua família. Confira o código com a organização.",sales_closed:"As vendas ainda não estão abertas ou foram encerradas.",quota_exceeded:"A quantidade solicitada ultrapassa o saldo disponível.",invalid_input:"Confira o nome, e-mail e dados de cada convidado.",invalid_guests:"Confira os nomes dos convidados.",request_conflict:"Este pedido já existe com dados diferentes. Não faça outro pagamento; entre em contato com a organização.",payment_unavailable_retry:"Não conseguimos concluir a comunicação com o Mercado Pago. Tente recuperar o mesmo pedido.",payment_review:"Seu pedido precisa de uma conferência. Não faça outro pagamento.",order_not_found:"Não encontramos este pedido. Confira o link de acompanhamento.",database_unavailable:"A bilheteria está temporariamente indisponível. Tente novamente."};
 let invite=null,event=null,available=0,guestRows=[],current=null,pendingDraft=null,busy=false,poll=null;
 function showNotice(text,kind=""){const el=$("notice");el.textContent=text;el.className="message"+(kind?" "+kind:"");el.hidden=!text}
 function getStore(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function putStore(k,v){try{sessionStorage.setItem(k,v)}catch{}}
 function delStore(k){try{sessionStorage.removeItem(k)}catch{}}
-const draftKey=code=>"bilheteria_test_draft_"+code;
+const draftKey=code=>"bilheteria_live_draft_"+code;
 function safeDraft(code){try{const x=JSON.parse(getStore(draftKey(code))||"null");return x&&x.invite===code&&UUID.test(x.request_id)&&Array.isArray(x.full_guests)&&Array.isArray(x.half_guests)?x:null}catch{return null}}
 async function api(body){
- const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),22000);
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),30000);
  try{
  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:controller.signal});
  const d=await r.json();if(!d||typeof d!=="object")throw new Error("response");
@@ -127,8 +127,8 @@ function renderReceipt(data){
  title.textContent=s==="paid"?"Compra confirmada":"Seu pedido";
  status.className="receipt-status"+(["pending","creating"].includes(s)?" pending":s==="paid"?"":" problem");
  const messages={
- paid:["Pagamento aprovado (simulação)","Os ingressos deste pedido foram confirmados no ambiente de teste."],
- pending:["Aguardando confirmação","O Pix foi gerado. Estamos consultando a aprovação de teste."],
+ paid:["Pagamento aprovado","Seus ingressos foram confirmados. Guarde o link deste pedido. Na portaria, os nomes dos convidados estarão na lista de entrada."],
+ pending:["Aguardando confirmação","O Pix foi gerado. A compra será confirmada após a aprovação do pagamento."],
  creating:["Preparando a cobrança","Use o botão abaixo para recuperar a mesma cobrança. Não inicie outro pedido."],
  expired:["Reserva expirada","A cobrança expirou. Você pode voltar ao link da família e consultar a disponibilidade."],
  canceled:["Pedido cancelado","A cobrança foi cancelada. Consulte a disponibilidade antes de tentar novamente."],
@@ -141,6 +141,7 @@ function renderReceipt(data){
  $("receiptAmount").textContent=Number.isInteger(current.amount_cents)?money(current.amount_cents):"";
  const showPix=s==="pending"&&typeof current.pix_code==="string"&&current.pix_code.length>0;
  $("pixBox").hidden=!showPix;$("pix").value=showPix?current.pix_code:"";
+ const qr=$("pixQR"),img=current.pix_image_base64;const showQR=showPix&&typeof img==="string"&&/^[A-Za-z0-9+/=]+$/.test(img);qr.hidden=!showQR;if(showQR)qr.src="data:image/png;base64,"+img;else qr.removeAttribute("src");
  $("checkPayment").hidden=terminal.has(s)&&s!=="paid";
  $("backFamily").hidden=!terminal.has(s)||s==="review";
  $("backFamily").href=familyUrl();
@@ -157,7 +158,7 @@ function openReceipt(data){
  $("receiptTitle").focus({preventScroll:true});
 }
 async function sendDraft(draft){
- if(busy)return;changeBusy(true);showNotice("Preparando o pedido de teste…");
+ if(busy)return;changeBusy(true);showNotice("Preparando seu pedido…");
  try{
  const res=await api(draft);
  if(UUID.test(res.order_id||"")&&UUID.test(res.status_token||"")){openReceipt(res);return}
@@ -189,10 +190,12 @@ async function loadFamily(code){
  try{
  const res=await api({action:"family",invite:code});
  if(!res.ok){invite=null;showOnly("codePanel");showNotice(publicError(res.error),"error");return}
+ if(res.mode!=="production"||res.event?.slug!=="historias-de-heroi-3-2026"){invite=null;showOnly("codePanel");showNotice("Código não pertence a esta apresentação.","error");return}
  event=res.event;available=res.available;
+ $("quotaText").textContent=event.release_surplus?"Ingressos restantes compartilhados entre as famílias. Até 10 por pedido.":"Limite inicial de 10 ingressos por família.";
  $("familyName").textContent=res.family_label;
  $("priceFull").textContent=money(event.full_price_cents);$("priceHalf").textContent=money(event.half_price_cents);
- if(!event.sales_open||available<1){showOnly("checkout");$("purchaseForm").hidden=true;$("remaining").textContent=available+" disponíveis";showNotice(!event.sales_open?errors.sales_closed:"Todos os ingressos desta família estão reservados ou vendidos. Consulte a organização.");return}
+ if(!event.sales_open||available<1){showOnly("checkout");$("purchaseForm").hidden=true;$("remaining").textContent=available+" disponíveis";showNotice(!event.sales_open?errors.sales_closed:"Não há ingressos disponíveis para esta família neste momento. Consulte a organização.");return}
  showOnly("checkout");$("purchaseForm").hidden=false;$("guests").replaceChildren();guestRows=[];addRow();showNotice("");
  }catch{invite=null;showOnly("codePanel");showNotice("Não conseguimos carregar a bilheteria. Confira sua conexão e tente novamente.","error")}
 }
