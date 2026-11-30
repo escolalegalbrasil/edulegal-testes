@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="header"><div class="wrap"><p class="brand">TEATRO MUSICAL · NILTON MACHADO</p><h1>Bilheteria — painel de controle</h1><p>Histórias de Herói 3 · 12/12/2026 às 19h · Teatro Maria Monteiro</p></div></header>
-<div class="banner"><strong>Ambiente de testes.</strong> Nenhum pagamento real. Não divulgue os links de compra às famílias.</div>
+<div class="banner"><strong>Ambiente de testes.</strong> Nenhum pagamento real. Não divulgue o endereço de compra nem os códigos às famílias.</div>
 <main class="wrap main">
 <p id="notice" class="status" role="status" aria-live="polite" hidden></p>
 <section id="login" class="panel login">
@@ -35,9 +35,9 @@
 <button id="tOverview" role="tab" aria-controls="overview" aria-selected="true">Famílias</button><button id="tOrders" role="tab" aria-controls="ordersTab" aria-selected="false">Pedidos</button><button id="tDoor" role="tab" aria-controls="doorTab" aria-selected="false">Portaria</button>
 </div>
 <section id="overview" class="panel" role="tabpanel" aria-labelledby="tOverview">
-<h2>Controle por família</h2><p class="muted">Cada aluno tem uma cota de 10 ingressos. Registre o nome do aluno para identificar a família e copiar seu link exclusivo.</p>
+<div class="split"><div><h2>Controle por família</h2><p class="muted">Cadastre o nome de cada aluno e envie o mesmo endereço de compra a todos. Entregue a cada família apenas seu código, em particular.</p></div><button id="copyCommon" class="btn secondary" type="button">Copiar endereço único</button></div>
 <div class="progress" role="img" aria-label="Proporção de ingressos vendidos e reservados"><div class="paidbar" id="paidbar"></div><div class="reservedbar" id="reservedbar"></div></div><p id="progressText" class="muted"></p>
-<div class="tablewrap"><table><thead><tr><th>Aluno / família</th><th class="num">Pagos</th><th class="num">Reservados</th><th class="num">Saldo</th><th class="num">Valor pago</th><th>Link de compra</th></tr></thead><tbody id="families"></tbody></table></div></section>
+<div class="tablewrap"><table><thead><tr><th>Aluno / família</th><th class="num">Pagos</th><th class="num">Reservados</th><th class="num">Saldo</th><th class="num">Valor pago</th><th>Código da família</th></tr></thead><tbody id="families"></tbody></table></div></section>
 <section id="ordersTab" class="panel" role="tabpanel" aria-labelledby="tOrders" hidden>
 <div class="split"><div><h2>Pedidos e pagamentos</h2><p class="muted">O status é confirmado pelo Mercado Pago. Valores brutos, sem desconto de taxas.</p></div><div class="ordersfilter"><label for="filter">Filtrar situação</label><select id="filter"><option value="all">Todos</option><option value="paid">Pagos</option><option value="pending">Pendentes</option><option value="review">Em conferência</option><option value="other">Encerrados</option></select></div></div>
 <div class="tablewrap"><table><thead><tr><th>Família</th><th>Comprador</th><th class="num">Ingressos</th><th class="num">Valor</th><th>Situação</th></tr></thead><tbody id="orders"></tbody></table></div></section>
@@ -81,7 +81,11 @@ function sample(){
 function tab(id){const pairs=[["tOverview","overview"],["tOrders","ordersTab"],["tDoor","doorTab"]];for(const [t,p] of pairs){$(t).setAttribute("aria-selected",String(p===id));$(p).hidden=p!==id}}
 function rowStats(slot){const os=snapshot.orders.filter(o=>o.slot===slot);return {paid:os.filter(o=>o.status==="paid").reduce((a,o)=>a+o.quantity,0),held:os.filter(o=>heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0),amount:os.filter(o=>o.status==="paid").reduce((a,o)=>a+o.amount_cents,0)}}
 function td(tr,txt,cls){const d=el("td",txt,cls);tr.append(d);return d}
-async function copyInvite(f){if(isDemo)return msg("Na demonstração não são criados links de compra.","good");if(!f.enabled||!UUID.test(f.invite_code||""))return msg("Cadastre a família antes de copiar o link.","error");const u=new URL("./",location.href);u.hash=new URLSearchParams({convite:f.invite_code}).toString();try{await navigator.clipboard.writeText(u.href);msg("Link de TESTE copiado. Não envie às famílias.","good")}catch{window.prompt("Copie o link de TESTE:",u.href)}}
+const familyCodePattern=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/;
+function formatCode(code){return code.slice(0,5)+"-"+code.slice(5)}
+async function copyValue(value,message){try{await navigator.clipboard.writeText(value);msg(message,"good")}catch{window.prompt("Copie o texto:",value)}}
+async function copyCode(f){if(isDemo)return msg("Este código é apenas ilustrativo e não abre a bilheteria.","good");if(!f.enabled||!familyCodePattern.test(f.access_code||""))return msg("Cadastre a família antes de copiar seu código.","error");await copyValue(formatCode(f.access_code),"Código de TESTE copiado. Não divulgue ainda.")}
+$("copyCommon").addEventListener("click",()=>copyValue(new URL("./",location.href).href,"Endereço único de TESTE copiado."));
 function renderFamilies(){
  const body=$("families");body.replaceChildren();
  for(const f of snapshot.families){
@@ -92,7 +96,7 @@ function renderFamilies(){
  const edit=btn("Editar nome",()=>{const group=el("div",undefined,"editrow"),inp=el("input");inp.maxLength=150;inp.value=f.enabled?f.label:"";inp.placeholder="Nome do aluno";inp.setAttribute("aria-label","Nome do aluno");group.append(inp,btn("Salvar",async()=>{if(!inp.value.trim())return;try{await admin({action:"set_family",slot:f.slot,label:inp.value.trim()});await load();msg("Família atualizada.","good")}catch(e){msg(authMessage(e.message),"error")}}),btn("Cancelar",renderFamilies));d.replaceChildren(group);inp.focus()});const editWrap=el("div",undefined,"muted");editWrap.append(edit);d.append(editWrap);
  }
  td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
- const link=td(tr);if(f.enabled){link.append(btn("Copiar link",()=>copyInvite(f)))}else link.append(el("span","—","muted"));
+ const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
  body.append(tr);
  }
 }
