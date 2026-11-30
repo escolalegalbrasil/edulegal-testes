@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://feijoegkjleirfzbumnk.supabase.co; base-uri 'none'; form-action 'none'"><title>Validação interna do Pix</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbf9f2;color:#20342d;font:16px/1.5 system-ui,sans-serif}main{max-width:530px;margin:auto;padding:22px 15px}header{background:#142c28;color:#fffaf1;padding:24px;border-radius:14px;margin-bottom:16px}h1{font-size:24px;line-height:1.2;margin:0 0 10px}p{margin:0 0 15px}section{background:#fffefa;border:1px solid #dce3dc;border-radius:12px;padding:20px;margin:12px 0}.warning{background:#fff2d4;color:#6d4c14}label{display:block;font-weight:600;margin:14px 0 6px}input,textarea,button{font:inherit;width:100%;border-radius:8px;padding:12px}input,textarea{border:1px solid #aebdb3;background:#fff}textarea{height:108px;overflow-wrap:anywhere}button{border:0;background:#205d49;color:#fff;font-weight:650;margin-top:12px;cursor:pointer}button:disabled{opacity:.5;cursor:default}small{color:#596760}strong.amount{font-size:32px}[hidden]{display:none!important}img{width:220px;max-width:100%;height:auto;margin:10px auto;display:block}#message{overflow-wrap:anywhere}</style></head>
+<body><main><header><h1>Validação interna da bilheteria</h1>Teatro Musical – Nilton Machado</header>
+<section class="warning"><strong>Pagamento real de R$ 5,00.</strong> Esta cobrança é somente para validar a integração. Ela não inclui ingresso e não altera os 170 lugares da peça.</section>
+<section id="entry"><form id="form"><label for="code">Código da validação interna</label><input id="code" autocomplete="off" autocapitalize="characters" maxlength="18" required placeholder="XXXXX-XXXXX"><label for="name">Nome do comprador</label><input id="name" autocomplete="name" maxlength="150" minlength="2" required><label for="email">E-mail do comprador</label><input id="email" type="email" autocomplete="email" maxlength="254" required><p style="margin-top:15px"><strong class="amount">R$ 5,00</strong></p><button id="generate" type="submit">Gerar cobrança Pix real de R$ 5,00</button></form><small>A cobrança só será criada quando você clicar no botão.</small></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="payment" hidden><h2>Pix de validação</h2><p><strong class="amount">R$ 5,00</strong></p><img id="qr" alt="QR Code do pagamento Pix de R$ 5,00" hidden><label for="pix">Pix copia e cola</label><textarea id="pix" readonly></textarea><button id="copy" type="button">Copiar código Pix</button><p style="margin-top:15px">Abra seu aplicativo bancário e confira o valor e o destinatário. Pague somente se estiverem corretos. Não pague duas vezes.</p><small>Depois do pagamento, avise na conversa. Não há consulta automática nesta página, para testarmos a confirmação pelo webhook.</small></section></main>
+<script>
+"use strict";
+const API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-api-producao";
+const $=id=>document.getElementById(id), key="bilheteria_validacao_interna_v1";
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let draft=null,busy=false;
+function message(s){$("message").textContent=s}
+function save(v){try{sessionStorage.setItem(key,JSON.stringify(v))}catch{}}
+try{const d=JSON.parse(sessionStorage.getItem(key)||"null");if(d&&uuid.test(d.request_id||"")&&uuid.test(d.invite||"")&&typeof d.code==="string"){draft=d;$("code").value=d.code;$("name").value=d.buyer_name;$("email").value=d.buyer_email;$("code").readOnly=$("name").readOnly=$("email").readOnly=true;$("generate").textContent="Recuperar a mesma cobrança"}}catch{}
+async function api(body){const c=new AbortController();const timer=setTimeout(()=>c.abort(),30000);try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store",credentials:"omit",signal:c.signal});return await r.json()}finally{clearTimeout(timer)}}
+$("form").addEventListener("submit",async e=>{e.preventDefault();if(busy||!$("form").reportValidity())return;busy=true;$("generate").disabled=true;message("Verificando a validação interna…");try{
+ if(!draft){
+ const code=$("code").value.toUpperCase().replace(/[\s-]/g,"");
+ if(!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(code)){message("Código inválido.");return}
+ const resolved=await api({action:"resolve_code",code});
+ if(!resolved.ok||!uuid.test(resolved.invite||"")){message("Código inválido ou indisponível.");return}
+ const f=await api({action:"family",invite:resolved.invite});
+ if(!f.ok||f.mode!=="production"||f.family_label!=="Validação interna"||f.event?.full_price_cents!==500||f.event?.half_price_cents!==500||f.quota!==1||!f.event?.sales_open||f.available<1){message("A validação não está disponível. Não faça nenhum pagamento.");return}
+ draft={action:"purchase",invite:resolved.invite,request_id:crypto.randomUUID(),buyer_name:$("name").value.trim(),buyer_email:$("email").value.trim(),full_guests:["Validação interna — sem ingresso"],half_guests:[],code};save(draft);
+ $("code").readOnly=$("name").readOnly=$("email").readOnly=true;
+ }
+ message("Gerando uma única cobrança de R$ 5,00…");
+ const {code,...payload}=draft;const data=await api(payload);
+ if(!data.ok){message("A cobrança não foi confirmada: "+(data.error||"erro")+" . Não gere outro pedido. Informe o resultado à organização.");$("generate").textContent="Recuperar a mesma cobrança";return}
+ if(data.mode!=="production"||data.amount_cents!==500){message("Resposta incompatível com a validação. Não pague.");return}
+ if(data.status==="paid"){message("Pagamento confirmado. Não pague novamente.");$("entry").hidden=true;return}
+ if(data.status!=="pending"||typeof data.pix_code!=="string"||!data.pix_code){message("Situação da cobrança: "+data.status+". Não pague até conferir com a organização.");return}
+ $("pix").value=data.pix_code;
+ if(typeof data.pix_image_base64==="string"&&/^[A-Za-z0-9+/=]+$/.test(data.pix_image_base64)){$("qr").src="data:image/png;base64,"+data.pix_image_base64;$("qr").hidden=false}
+ $("entry").hidden=true;$("payment").hidden=false;message("Cobrança real gerada. Confira os dados no seu banco antes de pagar.");
+ }catch{message("Não foi possível concluir a comunicação. Não faça outro pedido; use a opção de recuperar a mesma cobrança.");if(draft)$("generate").textContent="Recuperar a mesma cobrança"}finally{busy=false;$("generate").disabled=false}});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("pix").value);message("Código copiado. Confira o valor e o destinatário antes de pagar.")}catch{$("pix").focus();$("pix").select();message("Copie o código selecionado.")}});
+</script></body></html>
