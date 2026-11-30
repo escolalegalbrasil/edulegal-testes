@@ -14,17 +14,18 @@
 </head>
 <body>
 <header class="header"><div class="wrap"><p class="brand">TEATRO MUSICAL · NILTON MACHADO</p><h1>Bilheteria — painel de controle</h1><p>Histórias de Herói 3 · 12/12/2026 às 19h · Teatro Maria Monteiro</p></div></header>
-<div class="banner"><strong>Ambiente de testes.</strong> Nenhum pagamento real. Não divulgue o endereço de compra nem os códigos às famílias.</div>
+<div class="banner"><strong>Painel de produção.</strong> Somente você pode abrir ou fechar as vendas. Não compartilhe a senha nem o painel administrativo.</div>
 <main class="wrap main">
 <p id="notice" class="status" role="status" aria-live="polite" hidden></p>
 <section id="login" class="panel login">
 <h2>Acesso administrativo</h2><p class="muted">Apenas o responsável autorizado pode visualizar os dados dos compradores e convidados.</p>
-<form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required maxlength="254"></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><div id="confirmField" class="field" hidden><label for="confirmPassword">Confirme sua nova senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" disabled></div><p id="signupHint" class="muted" hidden>Crie uma senha de pelo menos 12 caracteres, diferente da senha de seu e-mail. A criação da conta não dá permissão administrativa automaticamente.</p><button id="loginBtn" type="submit" class="btn wide">Entrar</button></form><button id="firstAccess" type="button" class="btn secondary wide" style="margin-top:10px">Primeiro acesso — criar minha conta</button>
+<form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required maxlength="254"></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><div id="confirmField" class="field" hidden><label for="confirmPassword">Confirme sua nova senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" disabled></div><p id="signupHint" class="muted" hidden>Crie uma senha de pelo menos 12 caracteres, diferente da senha de seu e-mail. A criação da conta não dá permissão administrativa automaticamente.</p><button id="loginBtn" type="submit" class="btn wide">Entrar</button></form><button id="firstAccess" hidden type="button" class="btn secondary wide" style="margin-top:10px">Primeiro acesso — criar minha conta</button>
 <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
 <button id="demo" class="btn secondary wide" type="button">Visualizar demonstração</button><p class="muted" style="text-align:center;margin:10px 0 0">A demonstração usa apenas nomes e valores fictícios.</p>
 </section>
 <section id="dashboard" hidden>
 <div class="panel dashboardbar"><div class="actions space"><div><h2 id="modeTitle">Visão geral</h2><p id="updated" class="muted" style="margin:0"></p></div><div class="actions"><button id="refresh" type="button" class="btn secondary">Atualizar</button><button id="logout" type="button" class="btn secondary">Sair</button></div></div></div>
+<section id="salesControls" class="panel screen-only" hidden><h2>Gerenciar vendas</h2><p id="salesSummary" class="muted"></p><div class="actions"><button id="toggleSales" class="btn" type="button">Abrir vendas</button><button id="releaseSurplus" class="btn secondary" type="button">Liberar ingressos excedentes</button></div><p class="muted" style="margin:12px 0 0">Na primeira etapa, cada família tem 10 ingressos reservados. A liberação de excedentes é definitiva: o saldo passa a ser compartilhado, com até 10 ingressos por pedido, até atingir os 170 lugares. Fechar vendas impede novos pedidos, mas preserva os pedidos existentes.</p></section>
 <div class="tiles screen-only">
 <div class="tile"><span>Ingressos pagos</span><strong id="sold">—</strong></div>
 <div class="tile"><span>Reservados / em análise</span><strong id="held">—</strong></div>
@@ -37,7 +38,7 @@
 <section id="overview" class="panel" role="tabpanel" aria-labelledby="tOverview">
 <div class="split"><div><h2>Controle por família</h2><p class="muted">Cadastre o nome de cada aluno e envie o mesmo endereço de compra a todos. Entregue a cada família apenas seu código, em particular.</p></div><button id="copyCommon" class="btn secondary" type="button">Copiar endereço único</button></div>
 <div class="progress" role="img" aria-label="Proporção de ingressos vendidos e reservados"><div class="paidbar" id="paidbar"></div><div class="reservedbar" id="reservedbar"></div></div><p id="progressText" class="muted"></p>
-<div class="tablewrap"><table><thead><tr><th>Aluno / família</th><th class="num">Pagos</th><th class="num">Reservados</th><th class="num">Saldo</th><th class="num">Valor pago</th><th>Código da família</th></tr></thead><tbody id="families"></tbody></table></div></section>
+<div class="tablewrap"><table><thead><tr><th>Aluno / família</th><th class="num">Pagos</th><th class="num">Reservados</th><th class="num" id="saldoHead">Saldo</th><th class="num">Valor pago</th><th>Código da família</th></tr></thead><tbody id="families"></tbody></table></div></section>
 <section id="ordersTab" class="panel" role="tabpanel" aria-labelledby="tOrders" hidden>
 <div class="split"><div><h2>Pedidos e pagamentos</h2><p class="muted">O status é confirmado pelo Mercado Pago. Valores brutos, sem desconto de taxas.</p></div><div class="ordersfilter"><label for="filter">Filtrar situação</label><select id="filter"><option value="all">Todos</option><option value="paid">Pagos</option><option value="pending">Pendentes</option><option value="review">Em conferência</option><option value="other">Encerrados</option></select></div></div>
 <div class="tablewrap"><table><thead><tr><th>Família</th><th>Comprador</th><th class="num">Ingressos</th><th class="num">Valor</th><th>Situação</th></tr></thead><tbody id="orders"></tbody></table></div></section>
@@ -47,12 +48,12 @@
 <p id="doorCount" class="muted screen-only"></p><div id="doorList"></div>
 </section>
 </section>
-</main><footer class="foot">Painel reservado ao responsável pela bilheteria. · Versão de teste.</footer>
+</main><footer class="foot">Painel reservado ao responsável pela bilheteria. · Produção.</footer>
 <script>
 "use strict";
 const BASE="https://feijoegkjleirfzbumnk.supabase.co";
 const PUB="sb_publishable_pzytAyOPleWQVrTnzg22ew_qAcIgVQu";
-const ADMIN=BASE+"/functions/v1/bilheteria-admin-teste";
+const ADMIN=BASE+"/functions/v1/bilheteria-admin-producao";
 const $=id=>document.getElementById(id), money=c=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(c/100);
 const statuses={creating:"Preparando Pix",pending:"Aguardando Pix",paid:"Pago",expired:"Expirado",canceled:"Cancelado",failed:"Não concluído",refunded:"Reembolsado",review:"Em conferência"};
 const heldStates=new Set(["creating","pending","review"]);
@@ -72,10 +73,10 @@ function setSignupMode(enabled){
  $("password").value="";$("confirmPassword").value="";
 }
 function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v;$("firstAccess").disabled=v;$("email").readOnly=v;$("password").readOnly=v;$("confirmPassword").readOnly=v}
-function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
+function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",families_incomplete:"Cadastre todas as 17 famílias antes de abrir as vendas.",family_has_orders:"Esta família já possui pedidos. A identificação foi preservada.",event_finished:"O evento já aconteceu.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
 async function fetchJSON(url,opts){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(url,{...opts,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
 async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
-function reset(){token=null;snapshot=null;isDemo=false;loadedAt=null;$("dashboard").hidden=true;$("login").hidden=false;$("password").value="";for(const x of ["families","orders","doorList"])$(x).replaceChildren();for(const x of ["sold","held","free","revenue","doorCount","printMeta"])$(x).textContent="";}
+function reset(){$("salesControls").hidden=true;token=null;snapshot=null;isDemo=false;loadedAt=null;$("dashboard").hidden=true;$("login").hidden=false;$("password").value="";for(const x of ["families","orders","doorList"])$(x).replaceChildren();for(const x of ["sold","held","free","revenue","doorCount","printMeta"])$(x).textContent="";}
 function sample(){
  const names=["Aluno A","Aluno B","Aluno C","Aluno D","Aluno E"];
  const families=Array.from({length:17},(_,i)=>({slot:i+1,label:names[i]||"Família "+String(i+1).padStart(2,"0"),quota:10,enabled:i<5}));
@@ -94,8 +95,8 @@ function td(tr,txt,cls){const d=el("td",txt,cls);tr.append(d);return d}
 const familyCodePattern=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/;
 function formatCode(code){return code.slice(0,5)+"-"+code.slice(5)}
 async function copyValue(value,message){try{await navigator.clipboard.writeText(value);msg(message,"good")}catch{window.prompt("Copie o texto:",value)}}
-async function copyCode(f){if(isDemo)return msg("Este código é apenas ilustrativo e não abre a bilheteria.","good");if(!f.enabled||!familyCodePattern.test(f.access_code||""))return msg("Cadastre a família antes de copiar seu código.","error");await copyValue(formatCode(f.access_code),"Código de TESTE copiado. Não divulgue ainda.")}
-$("copyCommon").addEventListener("click",()=>copyValue(new URL("./",location.href).href,"Endereço único de TESTE copiado."));
+async function copyCode(f){if(isDemo)return msg("Este código é apenas ilustrativo e não abre a bilheteria.","good");if(!f.enabled||!familyCodePattern.test(f.access_code||""))return msg("Cadastre a família antes de copiar seu código.","error");await copyValue(formatCode(f.access_code),"Código individual copiado. Envie apenas à família correspondente.")}
+$("copyCommon").addEventListener("click",()=>copyValue(new URL("./",location.href).href,"Endereço único da bilheteria copiado."));
 function renderFamilies(){
  const body=$("families");body.replaceChildren();
  for(const f of snapshot.families){
@@ -105,7 +106,7 @@ function renderFamilies(){
  if(!isDemo&&!snapshot.event.sales_open){
  const edit=btn("Editar nome",()=>{const group=el("div",undefined,"editrow"),inp=el("input");inp.maxLength=150;inp.value=f.enabled?f.label:"";inp.placeholder="Nome do aluno";inp.setAttribute("aria-label","Nome do aluno");group.append(inp,btn("Salvar",async()=>{if(!inp.value.trim())return;try{await admin({action:"set_family",slot:f.slot,label:inp.value.trim()});await load();msg("Família atualizada.","good")}catch(e){msg(authMessage(e.message),"error")}}),btn("Cancelar",renderFamilies));d.replaceChildren(group);inp.focus()});const editWrap=el("div",undefined,"muted");editWrap.append(edit);d.append(editWrap);
  }
- td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
+ td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(snapshot.event.release_surplus?Math.max(0,snapshot.event.capacity-snapshot.orders.filter(o=>o.status==="paid"||heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0)):Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
  const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
  body.append(tr);
  }
@@ -124,17 +125,37 @@ function renderDoor(){
  for(const [name,type] of guests){const line=el("div",undefined,"guestline");const check=el("span",undefined,"check");check.setAttribute("aria-hidden","true");line.append(check,el("span",name),el("span",type,"guesttype"));sec.append(line)}wrap.append(sec)}
  if(!total)wrap.append(el("p","Nenhum ingresso pago até o momento.","empty"));
  $("doorCount").textContent=total+" convidados com pagamento confirmado.";
- $("printMeta").textContent=(isDemo?"DEMONSTRAÇÃO — NÃO UTILIZAR NA PORTARIA. · ":"AMBIENTE DE TESTES — NÃO UTILIZAR NA PORTARIA. · ")+total+" convidados · Lista gerada em "+loadedAt.toLocaleString("pt-BR");
+ $("printMeta").textContent=(isDemo?"DEMONSTRAÇÃO — NÃO UTILIZAR NA PORTARIA. · ":"")+total+" convidados · Lista gerada em "+loadedAt.toLocaleString("pt-BR");
 }
 function render(){
  loadedAt=new Date();$("login").hidden=true;$("dashboard").hidden=false;
- $("modeTitle").textContent=isDemo?"Demonstração — dados fictícios":"Painel privado — ambiente de teste";
- $("updated").textContent="Atualizado às "+loadedAt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+(snapshot.event.sales_open?"Vendas de teste abertas":"Vendas fechadas");
+ $("modeTitle").textContent=isDemo?"Demonstração — dados fictícios":"Painel privado — produção";
+ $("updated").textContent="Atualizado às "+loadedAt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+(snapshot.event.sales_open?"Vendas abertas":"Vendas fechadas");
  const paid=snapshot.orders.filter(o=>o.status==="paid").reduce((a,o)=>a+o.quantity,0),held=snapshot.orders.filter(o=>heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0),amount=snapshot.orders.filter(o=>o.status==="paid").reduce((a,o)=>a+o.amount_cents,0),cap=snapshot.event.capacity;
  $("sold").textContent=paid+" / "+cap;$("held").textContent=String(held);$("free").textContent=String(Math.max(0,cap-paid-held));$("revenue").textContent=money(amount);
  $("paidbar").style.width=Math.min(100,100*paid/cap)+"%";$("reservedbar").style.width=Math.min(100,100*held/cap)+"%";$("progressText").textContent=paid+" pagos · "+held+" reservados/em análise · "+Math.max(0,cap-paid-held)+" disponíveis";
+ $("salesControls").hidden=isDemo;
+ const enrolled=snapshot.families.filter(f=>f.enabled).length;
+ $("salesSummary").textContent=enrolled+" de 17 famílias cadastradas · "+(snapshot.event.sales_open?"Vendas abertas":"Vendas fechadas")+" · "+(snapshot.event.release_surplus?"Etapa 2: saldo compartilhado":"Etapa 1: cotas individuais");
+ $("toggleSales").textContent=snapshot.event.sales_open?"Fechar vendas":"Abrir vendas reais";
+ $("toggleSales").disabled=isDemo||(!snapshot.event.sales_open&&enrolled!==17);
+ $("releaseSurplus").disabled=isDemo||enrolled!==17||snapshot.event.release_surplus;
+ $("releaseSurplus").textContent=snapshot.event.release_surplus?"Excedentes já liberados":"Liberar ingressos excedentes";
+ $("saldoHead").textContent=snapshot.event.release_surplus?"Saldo geral":"Saldo da família";
  renderFamilies();renderOrders();renderDoor();
 }
+async function updateSales(release){
+ if(isDemo||busy||!snapshot)return;
+ const open=release?snapshot.event.sales_open:!snapshot.event.sales_open;
+ const warning=release?"Liberar definitivamente os ingressos restantes para todas as famílias cadastradas?":open?"Abrir as vendas reais e permitir cobranças Pix?":"Fechar as vendas? Os pagamentos dos pedidos existentes continuarão sendo confirmados.";
+ if(!window.confirm(warning))return;
+ setBusy(true);$("toggleSales").disabled=$("releaseSurplus").disabled=true;
+ try{await admin({action:"set_sales",open,release});await load();msg(release?"Excedentes liberados.":open?"Vendas reais abertas.":"Vendas fechadas.","good")}
+ catch(e){msg(authMessage(e.message),"error");try{await load()}catch{}}
+ finally{setBusy(false);if(snapshot){$("toggleSales").disabled=isDemo||(!snapshot.event.sales_open&&snapshot.families.filter(f=>f.enabled).length!==17);$("releaseSurplus").disabled=isDemo||snapshot.event.release_surplus||snapshot.families.filter(f=>f.enabled).length!==17}}
+}
+$("toggleSales").addEventListener("click",()=>updateSales(false));
+$("releaseSurplus").addEventListener("click",()=>updateSales(true));
 async function load(){if(isDemo){snapshot=sample();render();return}const r=await admin({action:"snapshot"});snapshot=r.data;render()}
 $("firstAccess").addEventListener("click",()=>{if(busy)return;setSignupMode(!signupMode);msg("")});
 $("loginForm").addEventListener("submit",async e=>{
