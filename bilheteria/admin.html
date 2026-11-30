@@ -36,7 +36,7 @@
 <button id="tOverview" role="tab" aria-controls="overview" aria-selected="true">Famílias</button><button id="tOrders" role="tab" aria-controls="ordersTab" aria-selected="false">Pedidos</button><button id="tDoor" role="tab" aria-controls="doorTab" aria-selected="false">Portaria</button>
 </div>
 <section id="overview" class="panel" role="tabpanel" aria-labelledby="tOverview">
-<div class="split"><div><h2>Controle por família</h2><p class="muted">Cadastre o nome de cada aluno e envie o mesmo endereço de compra a todos. Entregue a cada família apenas seu código, em particular.</p></div><button id="copyCommon" class="btn secondary" type="button">Copiar endereço único</button></div>
+<div class="split"><div><h2>Controle por família</h2><p class="muted">Cadastre o nome de cada aluno e envie o mesmo endereço de compra a todos. Entregue a cada família apenas seu código, em particular. Use “Copiar mensagem” para preparar o WhatsApp individual e envie somente após abrir as vendas.</p></div><button id="copyCommon" class="btn secondary" type="button">Copiar endereço único</button></div>
 <div class="progress" role="img" aria-label="Proporção de ingressos vendidos e reservados"><div class="paidbar" id="paidbar"></div><div class="reservedbar" id="reservedbar"></div></div><p id="progressText" class="muted"></p>
 <div class="tablewrap"><table><thead><tr><th>Aluno / família</th><th class="num">Pagos</th><th class="num">Reservados</th><th class="num" id="saldoHead">Saldo</th><th class="num">Valor pago</th><th>Código da família</th></tr></thead><tbody id="families"></tbody></table></div></section>
 <section id="ordersTab" class="panel" role="tabpanel" aria-labelledby="tOrders" hidden>
@@ -97,6 +97,17 @@ function formatCode(code){return code.slice(0,5)+"-"+code.slice(5)}
 async function copyValue(value,message){try{await navigator.clipboard.writeText(value);msg(message,"good")}catch{window.prompt("Copie o texto:",value)}}
 async function copyCode(f){if(isDemo)return msg("Este código é apenas ilustrativo e não abre a bilheteria.","good");if(!f.enabled||!familyCodePattern.test(f.access_code||""))return msg("Cadastre a família antes de copiar seu código.","error");await copyValue(formatCode(f.access_code),"Código individual copiado. Envie apenas à família correspondente.")}
 $("copyCommon").addEventListener("click",()=>copyValue(new URL("./",location.href).href,"Endereço único da bilheteria copiado."));
+function familyMessage(f){
+ const event=snapshot.event;
+ const url="https://escolalegalbrasil.github.io/edulegal-testes/bilheteria/";
+ const intro="Olá, "+f.label+"! Tudo bem? 😊";
+ const phase=event.release_surplus?"Os ingressos restantes estão disponíveis para as famílias, conforme o saldo geral.":"Nesta primeira etapa, sua família tem uma cota de "+f.quota+" ingressos.";
+ return [intro,"Já temos a bilheteria online da nossa apresentação!","🎭 *Histórias de Herói 3 — O Despertar dos Esquecidos*","📅 12/12/2026 (sábado), às 19h\n📍 Teatro Maria Monteiro","🎟️ Inteira: "+money(event.full_price_cents)+"\nMeia-entrada: "+money(event.half_price_cents)+"\nPagamento exclusivamente por Pix.",phase,"Acesse: "+url,"*Código exclusivo da sua família:* "+formatCode(f.access_code),"Informe seu nome, e-mail e o nome de cada pessoa que irá assistir, escolhendo inteira ou meia-entrada. Não é necessário criar conta. Você pode comprar em mais de um pedido, respeitando o saldo disponível.","O pagamento é confirmado automaticamente. Guarde o link do pedido para acessar os ingressos digitais."+ (event.email_enabled?" O ingresso também será enviado ao e-mail informado.":""),"Na entrada, apresente o QR Code do pedido ou informe os nomes dos convidados. Para meia-entrada, leve a comprovação quando exigida.","Compartilhe o código somente com os convidados da sua família.\nQualquer dúvida, fale comigo.\nUm abraço!"].join("\n\n");
+}
+async function copyFamilyMessage(f){
+ if(isDemo||!f.enabled||!familyCodePattern.test(f.access_code||""))return msg("Cadastre a família antes de copiar sua mensagem.","error");
+ await copyValue(familyMessage(f),snapshot.event.sales_open?"Mensagem individual copiada. Confira o destinatário antes de enviar.":"Mensagem individual copiada para preparação. Envie somente depois de abrir as vendas.");
+}
 function renderFamilies(){
  const body=$("families");body.replaceChildren();
  for(const f of snapshot.families){
@@ -107,7 +118,7 @@ function renderFamilies(){
  const edit=btn("Editar nome",()=>{const group=el("div",undefined,"editrow"),inp=el("input");inp.maxLength=150;inp.value=f.enabled?f.label:"";inp.placeholder="Nome do aluno";inp.setAttribute("aria-label","Nome do aluno");group.append(inp,btn("Salvar",async()=>{if(!inp.value.trim())return;try{await admin({action:"set_family",slot:f.slot,label:inp.value.trim()});await load();msg("Família atualizada.","good")}catch(e){msg(authMessage(e.message),"error")}}),btn("Cancelar",renderFamilies));d.replaceChildren(group);inp.focus()});const editWrap=el("div",undefined,"muted");editWrap.append(edit);d.append(editWrap);
  }
  td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(snapshot.event.release_surplus?Math.max(0,snapshot.event.capacity-snapshot.orders.filter(o=>o.status==="paid"||heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0)):Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
- const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
+ const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));if(!isDemo)link.append(el("br"),btn("Copiar mensagem",()=>copyFamilyMessage(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
  body.append(tr);
  }
 }
