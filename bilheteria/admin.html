@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://feijoegkjleirfzbumnk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Painel · Teatro Musical</title>
+<style>
+:root{color-scheme:light;--bg:#fbf9f2;--paper:#fffefa;--ink:#20342d;--muted:#596760;--line:#dce3dc;--green:#205d49;--deep:#142c28;--gold:#ead094;--soft:#edf4ee;--amber:#765b20;--red:#9b372b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a17e34;outline-offset:2px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin-bottom:7px;letter-spacing:-.035em}h2{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:8px}h3{font-size:1rem;margin-bottom:6px}[hidden]{display:none!important}.wrap{max-width:1080px;margin:auto;padding:0 18px}.header{background:var(--deep);color:#fffdf8;padding:28px 0;border-bottom:3px solid var(--gold)}.brand{color:var(--gold);font-size:12px;font-weight:650;letter-spacing:.08em;margin:0 0 12px}.header p:last-child{margin:0;font-size:14px;color:#dae5db}.banner{background:#f8edce;color:#644e20;text-align:center;padding:10px 18px;font-size:13px;border-bottom:1px solid #e3d0a0}.main{padding-top:20px;padding-bottom:32px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.login{max-width:480px;margin:12px auto}.muted{color:var(--muted);font-size:13px}.field{margin:13px 0}label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}input,select{padding:10px 12px;border:1px solid #b8c7be;border-radius:8px;background:white;min-height:42px;width:100%;color:var(--ink);font-size:16px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 14px;border-radius:8px;border:1px solid transparent;gap:5px;font-weight:650;background:var(--green);color:white}.btn.secondary{border-color:#b8c7be;background:var(--paper);color:var(--green)}.btn.small{font-size:12px;min-height:32px;padding:5px 10px}.wide{width:100%}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.space{justify-content:space-between}.status{margin:0 0 12px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:white}.status.error{color:var(--red);background:#fff1ed;border-color:#edc3bb}.status.good{background:var(--soft);color:var(--green)}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 15px}.tile{padding:15px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.tile span{display:block;font-size:12px;color:var(--muted)}.tile strong{display:block;font-size:clamp(1.2rem,4vw,1.85rem);font-weight:700;letter-spacing:-.045em;margin-top:4px}.progress{height:9px;background:#e6ebe6;border-radius:20px;overflow:hidden;display:flex;margin:12px 0 7px}.paidbar{background:var(--green)}.reservedbar{background:#d2aa58}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.tabs button{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 14px;border-radius:8px;font-weight:650}.tabs button[aria-selected=true]{background:var(--soft);color:var(--green);border-color:#d7e5d9}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;min-width:630px}th{font-weight:600;color:var(--muted);font-size:12px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}td.num,th.num{text-align:right;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.payed{color:var(--green);font-weight:700}.pending{color:var(--amber);font-weight:650}.bad{color:var(--red)}.family-name{min-width:145px}.editrow{display:flex;gap:7px;align-items:center;min-width:230px}.editrow input{min-height:35px;padding:5px 8px;font-size:14px}.split{display:flex;justify-content:space-between;gap:12px;align-items:start}.family-list{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.family-list:first-child{border:0;margin-top:0;padding-top:0}.guestline{display:grid;grid-template-columns:21px minmax(0,1fr) 102px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e9ede8}.guestline:last-child{border:0}.check{width:15px;height:15px;border:1px solid #9aa99e;border-radius:2px}.guesttype{font-size:12px;color:var(--muted);text-align:right}.printhead{display:none}.pill{font-size:11px;border-radius:4px;background:var(--soft);color:var(--green);padding:3px 6px;font-weight:650}.empty{padding:25px 0;color:var(--muted);text-align:center}.ordersfilter{max-width:300px}.foot{font-size:12px;color:var(--muted);text-align:center;padding:0 18px 25px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:650px){.tiles{grid-template-columns:1fr 1fr}.panel{padding:14px}.wrap{padding-left:12px;padding-right:12px}.header{padding:20px 0}.tile{padding:12px}.split{flex-wrap:wrap}}
+@page{size:A4;margin:13mm}
+@media print{html,body{background:white!important;color:#000;font:11pt/1.35 Arial,sans-serif}.header,.banner,.screen-only,.foot,#login,#notice,#overview,#ordersTab,.tabs,.tiles,.dashboardbar{display:none!important}.wrap,.main{max-width:none!important;margin:0!important;padding:0!important}.panel{padding:0;border:0;margin:0;border-radius:0}.printhead{display:block!important;margin-bottom:5mm}.printhead h1{font:700 16pt Arial;margin-bottom:2mm}.printhead p{margin:1mm 0;font-size:10pt}#doorTab{display:block!important}#doorTab[hidden]{display:block!important}#dashboard[hidden]{display:none!important}.family-list{break-inside:avoid;page-break-inside:avoid;padding-top:3mm;margin-top:3mm;border-top:1px solid #aaa}.family-list h3{font-size:12pt}.guestline{padding:2mm 0;border-color:#ccc;grid-template-columns:17px minmax(0,1fr) 90px}.check{border:1px solid #000;width:13px;height:13px}.guesttype,.muted{color:#333;font-size:10pt}.screen-only[hidden]{display:none!important}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap"><p class="brand">TEATRO MUSICAL · NILTON MACHADO</p><h1>Bilheteria — painel de controle</h1><p>Histórias de Herói 3 · 12/12/2026 às 19h · Teatro Maria Monteiro</p></div></header>
+<div class="banner"><strong>Ambiente de testes.</strong> Nenhum pagamento real. Não divulgue os links de compra às famílias.</div>
+<main class="wrap main">
+<p id="notice" class="status" role="status" aria-live="polite" hidden></p>
+<section id="login" class="panel login">
+<h2>Acesso administrativo</h2><p class="muted">Apenas o responsável autorizado pode visualizar os dados dos compradores e convidados.</p>
+<form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn" type="submit" class="btn wide">Entrar</button></form>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<button id="demo" class="btn secondary wide" type="button">Visualizar demonstração</button><p class="muted" style="text-align:center;margin:10px 0 0">A demonstração usa apenas nomes e valores fictícios.</p>
+</section>
+<section id="dashboard" hidden>
+<div class="panel dashboardbar"><div class="actions space"><div><h2 id="modeTitle">Visão geral</h2><p id="updated" class="muted" style="margin:0"></p></div><div class="actions"><button id="refresh" type="button" class="btn secondary">Atualizar</button><button id="logout" type="button" class="btn secondary">Sair</button></div></div></div>
+<div class="tiles screen-only">
+<div class="tile"><span>Ingressos pagos</span><strong id="sold">—</strong></div>
+<div class="tile"><span>Reservados / em análise</span><strong id="held">—</strong></div>
+<div class="tile"><span>Disponíveis</span><strong id="free">—</strong></div>
+<div class="tile"><span>Arrecadação bruta</span><strong id="revenue">—</strong></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Seções do painel">
+<button id="tOverview" role="tab" aria-controls="overview" aria-selected="true">Famílias</button><button id="tOrders" role="tab" aria-controls="ordersTab" aria-selected="false">Pedidos</button><button id="tDoor" role="tab" aria-controls="doorTab" aria-selected="false">Portaria</button>
+</div>
+<section id="overview" class="panel" role="tabpanel" aria-labelledby="tOverview">
+<h2>Controle por família</h2><p class="muted">Cada aluno tem uma cota de 10 ingressos. Registre o nome do aluno para identificar a família e copiar seu link exclusivo.</p>
+<div class="progress" role="img" aria-label="Proporção de ingressos vendidos e reservados"><div class="paidbar" id="paidbar"></div><div class="reservedbar" id="reservedbar"></div></div><p id="progressText" class="muted"></p>
+<div class="tablewrap"><table><thead><tr><th>Aluno / família</th><th class="num">Pagos</th><th class="num">Reservados</th><th class="num">Saldo</th><th class="num">Valor pago</th><th>Link de compra</th></tr></thead><tbody id="families"></tbody></table></div></section>
+<section id="ordersTab" class="panel" role="tabpanel" aria-labelledby="tOrders" hidden>
+<div class="split"><div><h2>Pedidos e pagamentos</h2><p class="muted">O status é confirmado pelo Mercado Pago. Valores brutos, sem desconto de taxas.</p></div><div class="ordersfilter"><label for="filter">Filtrar situação</label><select id="filter"><option value="all">Todos</option><option value="paid">Pagos</option><option value="pending">Pendentes</option><option value="review">Em conferência</option><option value="other">Encerrados</option></select></div></div>
+<div class="tablewrap"><table><thead><tr><th>Família</th><th>Comprador</th><th class="num">Ingressos</th><th class="num">Valor</th><th>Situação</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<section id="doorTab" class="panel" role="tabpanel" aria-labelledby="tDoor" hidden>
+<div class="split screen-only"><div><h2>Lista nominal da portaria</h2><p class="muted">Somente ingressos confirmados. Use uma caneta para marcar a entrada de cada pessoa.</p></div><button id="print" class="btn" type="button">Imprimir lista</button></div>
+<div class="printhead"><h1 id="printTitle">Histórias de Herói 3 — Lista de portaria</h1><p>Teatro Musical – Nilton Machado</p><p>12/12/2026 · 19h · Teatro Maria Monteiro</p><p id="printMeta"></p><p>Marcar um quadrado por convidado. Conferir comprovação da meia-entrada quando exigida.</p></div>
+<p id="doorCount" class="muted screen-only"></p><div id="doorList"></div>
+</section>
+</section>
+</main><footer class="foot">Painel reservado ao responsável pela bilheteria. · Versão de teste.</footer>
+<script>
+"use strict";
+const BASE="https://feijoegkjleirfzbumnk.supabase.co";
+const PUB="sb_publishable_pzytAyOPleWQVrTnzg22ew_qAcIgVQu";
+const ADMIN=BASE+"/functions/v1/bilheteria-admin-teste";
+const $=id=>document.getElementById(id), money=c=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(c/100);
+const statuses={creating:"Preparando Pix",pending:"Aguardando Pix",paid:"Pago",expired:"Expirado",canceled:"Cancelado",failed:"Não concluído",refunded:"Reembolsado",review:"Em conferência"};
+const heldStates=new Set(["creating","pending","review"]);
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let token=null,snapshot=null,isDemo=false,busy=false,loadedAt=null;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function btn(text,fn,cls="btn secondary small"){const n=el("button",text,cls);n.type="button";n.addEventListener("click",fn);return n}
+function msg(text,kind=""){const n=$("notice");n.textContent=text;n.hidden=!text;n.className="status"+(kind?" "+kind:"")}
+function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v}
+function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
+async function fetchJSON(url,opts){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(url,{...opts,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
+async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
+function reset(){token=null;snapshot=null;isDemo=false;loadedAt=null;$("dashboard").hidden=true;$("login").hidden=false;$("password").value="";for(const x of ["families","orders","doorList"])$(x).replaceChildren();for(const x of ["sold","held","free","revenue","doorCount","printMeta"])$(x).textContent="";}
+function sample(){
+ const names=["Aluno A","Aluno B","Aluno C","Aluno D","Aluno E"];
+ const families=Array.from({length:17},(_,i)=>({slot:i+1,label:names[i]||"Família "+String(i+1).padStart(2,"0"),quota:10,enabled:i<5}));
+ const orders=[
+ {id:"demo1",slot:1,buyer_name:"Comprador exemplo A",buyer_email:"",full_guests:["Convidado A1","Convidado A2","Convidado A3"],half_guests:["Convidado A4","Convidado A5"],quantity:5,amount_cents:20000,status:"paid"},
+ {id:"demo2",slot:1,buyer_name:"Comprador exemplo B",buyer_email:"",full_guests:["Convidado A6"],half_guests:["Convidado A7"],quantity:2,amount_cents:7500,status:"pending"},
+ {id:"demo3",slot:2,buyer_name:"Comprador exemplo C",buyer_email:"",full_guests:["Convidado B1","Convidado B2","Convidado B3","Convidado B4"],half_guests:["Convidado B5","Convidado B6"],quantity:6,amount_cents:25000,status:"paid"},
+ {id:"demo4",slot:3,buyer_name:"Comprador exemplo D",buyer_email:"",full_guests:["Convidado C1"],half_guests:["Convidado C2"],quantity:2,amount_cents:7500,status:"refunded"},
+ {id:"demo5",slot:4,buyer_name:"Comprador exemplo E",buyer_email:"",full_guests:["Convidado D1","Convidado D2"],half_guests:["Convidado D3"],quantity:3,amount_cents:12500,status:"paid"}
+ ];
+ return {event:{capacity:170,sales_open:false,mode:"test",title:"Histórias de Herói 3"},families,orders};
+}
+function tab(id){const pairs=[["tOverview","overview"],["tOrders","ordersTab"],["tDoor","doorTab"]];for(const [t,p] of pairs){$(t).setAttribute("aria-selected",String(p===id));$(p).hidden=p!==id}}
+function rowStats(slot){const os=snapshot.orders.filter(o=>o.slot===slot);return {paid:os.filter(o=>o.status==="paid").reduce((a,o)=>a+o.quantity,0),held:os.filter(o=>heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0),amount:os.filter(o=>o.status==="paid").reduce((a,o)=>a+o.amount_cents,0)}}
+function td(tr,txt,cls){const d=el("td",txt,cls);tr.append(d);return d}
+async function copyInvite(f){if(isDemo)return msg("Na demonstração não são criados links de compra.","good");if(!f.enabled||!UUID.test(f.invite_code||""))return msg("Cadastre a família antes de copiar o link.","error");const u=new URL("./",location.href);u.hash=new URLSearchParams({convite:f.invite_code}).toString();try{await navigator.clipboard.writeText(u.href);msg("Link de TESTE copiado. Não envie às famílias.","good")}catch{window.prompt("Copie o link de TESTE:",u.href)}}
+function renderFamilies(){
+ const body=$("families");body.replaceChildren();
+ for(const f of snapshot.families){
+ const tr=el("tr"),s=rowStats(f.slot),d=td(tr,undefined,"family-name");
+ const title=el("strong",f.label);d.append(title);
+ if(!f.enabled)d.append(el("div","Ainda não cadastrada","muted"));
+ if(!isDemo&&!snapshot.event.sales_open){
+ const edit=btn("Editar nome",()=>{const group=el("div",undefined,"editrow"),inp=el("input");inp.maxLength=150;inp.value=f.enabled?f.label:"";inp.placeholder="Nome do aluno";inp.setAttribute("aria-label","Nome do aluno");group.append(inp,btn("Salvar",async()=>{if(!inp.value.trim())return;try{await admin({action:"set_family",slot:f.slot,label:inp.value.trim()});await load();msg("Família atualizada.","good")}catch(e){msg(authMessage(e.message),"error")}}),btn("Cancelar",renderFamilies));d.replaceChildren(group);inp.focus()});const editWrap=el("div",undefined,"muted");editWrap.append(edit);d.append(editWrap);
+ }
+ td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
+ const link=td(tr);if(f.enabled){link.append(btn("Copiar link",()=>copyInvite(f)))}else link.append(el("span","—","muted"));
+ body.append(tr);
+ }
+}
+function renderOrders(){
+ const body=$("orders");body.replaceChildren();const filter=$("filter").value;
+ const data=snapshot.orders.filter(o=>filter==="all"||(filter==="pending"?["creating","pending"].includes(o.status):filter==="other"?["expired","canceled","failed","refunded"].includes(o.status):o.status===filter));
+ if(!data.length){const r=el("tr"),d=td(r,"Nenhum pedido nesta situação.","empty");d.colSpan=5;body.append(r);return}
+ for(const o of [...data].reverse()){const r=el("tr"),f=snapshot.families.find(x=>x.slot===o.slot);td(r,f?.label||"Família "+o.slot);const d=td(r,o.buyer_name);if(o.buyer_email)d.append(el("div",o.buyer_email,"muted"));td(r,String(o.quantity),"num");td(r,money(o.amount_cents),"num");td(r,statuses[o.status]||o.status,o.status==="paid"?"payed":heldStates.has(o.status)?"pending":"bad");body.append(r)}
+}
+function renderDoor(){
+ const wrap=$("doorList");wrap.replaceChildren();let total=0;
+ for(const f of snapshot.families){const guests=[];for(const o of snapshot.orders.filter(x=>x.slot===f.slot&&x.status==="paid")){for(const n of o.full_guests||[])guests.push([n,"Inteira"]);for(const n of o.half_guests||[])guests.push([n,"Meia-entrada"])}
+ if(!guests.length)continue;guests.sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));total+=guests.length;
+ const sec=el("section",undefined,"family-list");sec.append(el("h3",f.label+" — "+guests.length+" ingresso"+(guests.length===1?"":"s")));
+ for(const [name,type] of guests){const line=el("div",undefined,"guestline");const check=el("span",undefined,"check");check.setAttribute("aria-hidden","true");line.append(check,el("span",name),el("span",type,"guesttype"));sec.append(line)}wrap.append(sec)}
+ if(!total)wrap.append(el("p","Nenhum ingresso pago até o momento.","empty"));
+ $("doorCount").textContent=total+" convidados com pagamento confirmado.";
+ $("printMeta").textContent=(isDemo?"DEMONSTRAÇÃO — NÃO UTILIZAR NA PORTARIA. · ":"AMBIENTE DE TESTES — NÃO UTILIZAR NA PORTARIA. · ")+total+" convidados · Lista gerada em "+loadedAt.toLocaleString("pt-BR");
+}
+function render(){
+ loadedAt=new Date();$("login").hidden=true;$("dashboard").hidden=false;
+ $("modeTitle").textContent=isDemo?"Demonstração — dados fictícios":"Painel privado — ambiente de teste";
+ $("updated").textContent="Atualizado às "+loadedAt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+(snapshot.event.sales_open?"Vendas de teste abertas":"Vendas fechadas");
+ const paid=snapshot.orders.filter(o=>o.status==="paid").reduce((a,o)=>a+o.quantity,0),held=snapshot.orders.filter(o=>heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0),amount=snapshot.orders.filter(o=>o.status==="paid").reduce((a,o)=>a+o.amount_cents,0),cap=snapshot.event.capacity;
+ $("sold").textContent=paid+" / "+cap;$("held").textContent=String(held);$("free").textContent=String(Math.max(0,cap-paid-held));$("revenue").textContent=money(amount);
+ $("paidbar").style.width=Math.min(100,100*paid/cap)+"%";$("reservedbar").style.width=Math.min(100,100*held/cap)+"%";$("progressText").textContent=paid+" pagos · "+held+" reservados/em análise · "+Math.max(0,cap-paid-held)+" disponíveis";
+ renderFamilies();renderOrders();renderDoor();
+}
+async function load(){if(isDemo){snapshot=sample();render();return}const r=await admin({action:"snapshot"});snapshot=r.data;render()}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;setBusy(true);msg("Entrando…");try{const r=await fetchJSON(BASE+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});$("password").value="";if(r.status!==200||typeof r.data?.access_token!=="string"){msg("E-mail ou senha inválidos, ou acesso indisponível.","error");return}token=r.data.access_token;isDemo=false;await load();msg("")}catch(e){msg(authMessage(e.message),"error")}finally{setBusy(false)}});
+$("demo").addEventListener("click",()=>{isDemo=true;token=null;snapshot=sample();msg("");tab("overview");render()});
+$("refresh").addEventListener("click",async()=>{if(busy)return;setBusy(true);try{await load();msg("Painel atualizado.","good")}catch(e){msg(authMessage(e.message),"error")}finally{setBusy(false)}});
+$("logout").addEventListener("click",async()=>{const old=token;reset();msg("");if(old)try{await fetchJSON(BASE+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:PUB,Authorization:"Bearer "+old}})}catch{}});
+$("tOverview").addEventListener("click",()=>tab("overview"));$("tOrders").addEventListener("click",()=>tab("ordersTab"));$("tDoor").addEventListener("click",()=>tab("doorTab"));
+$("filter").addEventListener("change",()=>{if(snapshot)renderOrders()});
+$("print").addEventListener("click",async()=>{if(busy)return;setBusy(true);try{await load();tab("doorTab");window.print()}catch(e){msg("Não foi possível atualizar a lista. Não imprima uma lista antiga.","error")}finally{setBusy(false)}});
+</script>
+</body>
+</html>
