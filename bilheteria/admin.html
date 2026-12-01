@@ -54,6 +54,8 @@
 const BASE="https://feijoegkjleirfzbumnk.supabase.co";
 const PUB="sb_publishable_pzytAyOPleWQVrTnzg22ew_qAcIgVQu";
 const ADMIN=BASE+"/functions/v1/bilheteria-admin-producao";
+const VALIDACAO=new URLSearchParams(location.search).get("validacao")==="1";
+if(VALIDACAO){document.title="Validação real · Painel administrativo";document.querySelector(".header h1").textContent="Bilheteria — validação real";document.querySelector(".banner").textContent="VALIDAÇÃO PRIVADA — Somente consulta. Nenhum controle das vendas oficiais está disponível aqui.";document.querySelector("#overview .muted").textContent="Confira os pedidos reais de teste e os respectivos saldos. Não compartilhe os códigos de teste.";document.querySelector("#doorTab a").href="./portaria.html?validacao=1";document.getElementById("copyCommon").hidden=true;document.getElementById("printTitle").textContent="VALIDAÇÃO — Lista de teste sem validade para a apresentação";}
 const $=id=>document.getElementById(id), money=c=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(c/100);
 const statuses={creating:"Preparando Pix",pending:"Aguardando Pix",paid:"Pago",expired:"Expirado",canceled:"Cancelado",failed:"Não concluído",refunded:"Reembolsado",review:"Em conferência"};
 const heldStates=new Set(["creating","pending","review"]);
@@ -75,7 +77,7 @@ function setSignupMode(enabled){
 function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v;$("firstAccess").disabled=v;$("email").readOnly=v;$("password").readOnly=v;$("confirmPassword").readOnly=v}
 function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",families_incomplete:"Cadastre todas as 17 famílias antes de abrir as vendas.",ticket_not_found:"Ingresso não encontrado nesta apresentação.",family_has_orders:"Esta família já possui pedidos. A identificação foi preservada.",event_finished:"O evento já aconteceu.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
 async function fetchJSON(url,opts){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(url,{...opts,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
-async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
+async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({...body,validation:VALIDACAO})});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
 function reset(){$("verifyPanel").hidden=true;$("entryCode").value="";$("verificationResult").replaceChildren();$("salesControls").hidden=true;token=null;snapshot=null;isDemo=false;loadedAt=null;$("dashboard").hidden=true;$("login").hidden=false;$("password").value="";for(const x of ["families","orders","doorList"])$(x).replaceChildren();for(const x of ["sold","held","free","revenue","doorCount","printMeta"])$(x).textContent="";}
 function sample(){
  const names=["Aluno A","Aluno B","Aluno C","Aluno D","Aluno E"];
@@ -114,11 +116,11 @@ function renderFamilies(){
  const tr=el("tr"),s=rowStats(f.slot),d=td(tr,undefined,"family-name");
  const title=el("strong",f.label);d.append(title);
  if(!f.enabled)d.append(el("div","Ainda não cadastrada","muted"));
- if(!isDemo&&!snapshot.event.sales_open){
+ if(!VALIDACAO&&!isDemo&&!snapshot.event.sales_open){
  const edit=btn("Editar nome",()=>{const group=el("div",undefined,"editrow"),inp=el("input");inp.maxLength=150;inp.value=f.enabled?f.label:"";inp.placeholder="Nome do aluno";inp.setAttribute("aria-label","Nome do aluno");group.append(inp,btn("Salvar",async()=>{if(!inp.value.trim())return;try{await admin({action:"set_family",slot:f.slot,label:inp.value.trim()});await load();msg("Família atualizada.","good")}catch(e){msg(authMessage(e.message),"error")}}),btn("Cancelar",renderFamilies));d.replaceChildren(group);inp.focus()});const editWrap=el("div",undefined,"muted");editWrap.append(edit);d.append(editWrap);
  }
  td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(snapshot.event.release_surplus?Math.max(0,snapshot.event.capacity-snapshot.orders.filter(o=>o.status==="paid"||heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0)):Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
- const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));if(!isDemo)link.append(el("br"),btn("Copiar mensagem",()=>copyFamilyMessage(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
+ const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));if(!isDemo&&!VALIDACAO)link.append(el("br"),btn("Copiar mensagem",()=>copyFamilyMessage(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
  body.append(tr);
  }
 }
@@ -143,16 +145,16 @@ function renderDoor(){
  for(const [name,type] of guests){const line=el("div",undefined,"guestline");const check=el("span",undefined,"check");check.setAttribute("aria-hidden","true");line.append(check,el("span",name),el("span",type,"guesttype"));sec.append(line)}wrap.append(sec)}
  if(!total)wrap.append(el("p","Nenhum ingresso pago até o momento.","empty"));
  $("doorCount").textContent=total+" convidados com pagamento confirmado.";
- $("printMeta").textContent=(isDemo?"DEMONSTRAÇÃO — NÃO UTILIZAR NA PORTARIA. · ":"")+total+" convidados · Lista gerada em "+loadedAt.toLocaleString("pt-BR");
+ $("printMeta").textContent=(isDemo?"DEMONSTRAÇÃO — NÃO UTILIZAR NA PORTARIA. · ":VALIDACAO?"VALIDAÇÃO REAL — SEM VALIDADE PARA O EVENTO. · ":"")+total+" convidados · Lista gerada em "+loadedAt.toLocaleString("pt-BR");
 }
 function render(){
  loadedAt=new Date();$("login").hidden=true;$("dashboard").hidden=false;
- $("modeTitle").textContent=isDemo?"Demonstração — dados fictícios":"Painel privado — produção";
+ $("modeTitle").textContent=isDemo?"Demonstração — dados fictícios":VALIDACAO?"Validação real — somente consulta":"Painel privado — produção";
  $("updated").textContent="Atualizado às "+loadedAt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+(snapshot.event.sales_open?"Vendas abertas":"Vendas fechadas");
  const paid=snapshot.orders.filter(o=>o.status==="paid").reduce((a,o)=>a+o.quantity,0),held=snapshot.orders.filter(o=>heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0),amount=snapshot.orders.filter(o=>o.status==="paid").reduce((a,o)=>a+o.amount_cents,0),cap=snapshot.event.capacity;
  $("sold").textContent=paid+" / "+cap;$("held").textContent=String(held);$("free").textContent=String(Math.max(0,cap-paid-held));$("revenue").textContent=money(amount);
  $("paidbar").style.width=Math.min(100,100*paid/cap)+"%";$("reservedbar").style.width=Math.min(100,100*held/cap)+"%";$("progressText").textContent=paid+" pagos · "+held+" reservados/em análise · "+Math.max(0,cap-paid-held)+" disponíveis";
- $("salesControls").hidden=isDemo;$("verifyPanel").hidden=isDemo;
+ $("salesControls").hidden=isDemo||VALIDACAO;$("verifyPanel").hidden=isDemo;
  const enrolled=snapshot.families.filter(f=>f.enabled).length;
  $("salesSummary").textContent=enrolled+" de 17 famílias cadastradas · "+(snapshot.event.sales_open?"Vendas abertas":"Vendas fechadas")+" · "+(snapshot.event.release_surplus?"Etapa 2: saldo compartilhado":"Etapa 1: cotas individuais");
  $("toggleSales").textContent=snapshot.event.sales_open?"Fechar vendas":"Abrir vendas reais";
@@ -164,7 +166,7 @@ function render(){
  renderFamilies();renderOrders();renderDoor();
 }
 async function updateSales(release){
- if(isDemo||busy||!snapshot)return;
+ if(VALIDACAO||isDemo||busy||!snapshot)return;
  const open=release?snapshot.event.sales_open:!snapshot.event.sales_open;
  const warning=release?"Liberar definitivamente os ingressos restantes para todas as famílias cadastradas?":open?"Abrir as vendas reais e permitir cobranças Pix?":"Fechar as vendas? Os pagamentos dos pedidos existentes continuarão sendo confirmados.";
  if(!window.confirm(warning))return;
@@ -175,7 +177,7 @@ async function updateSales(release){
 }
 $("toggleSales").addEventListener("click",()=>updateSales(false));
 $("releaseSurplus").addEventListener("click",()=>updateSales(true));
-async function load(){if(isDemo){snapshot=sample();render();return}const r=await admin({action:"snapshot"});snapshot=r.data;render()}
+async function load(){if(isDemo){snapshot=sample();render();return}const r=await admin({action:"snapshot"});if(r.data?.event?.slug!==(VALIDACAO?"bilheteria-validacao-integral-2026":"historias-de-heroi-3-2026"))throw Error("wrong_event");snapshot=r.data;render()}
 $("firstAccess").addEventListener("click",()=>{if(busy)return;setSignupMode(!signupMode);msg("")});
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();if(busy)return;
