@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js; style-src 'unsafe-inline'; connect-src https://feijoegkjleirfzbumnk.supabase.co; media-src blob:; img-src data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Portaria — Histórias de Herói 3</title>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fbf8ef;color:#253832;font:16px/1.5 system-ui,sans-serif}header{background:#173f35;color:#fffdf8;padding:20px 16px;border-bottom:3px solid #f4d78c}header>div,main{max-width:600px;margin:auto}header p{margin:0;color:#e1d6b7;font-size:12px;letter-spacing:1.4px}h1{margin:7px 0 0;font-size:26px}h2{font-size:20px;margin:0 0 10px}main{padding:16px}.panel{background:#fffdf8;border:1px solid #d8e1d8;border-radius:13px;padding:17px;margin:0 0 12px}p{margin:8px 0 12px}.muted{color:#576962;font-size:13px}label{display:block;font-weight:600;margin:10px 0 4px}input,button{font:inherit;border-radius:9px;padding:12px}input{width:100%;border:1px solid #b6c4bc;background:white}button{border:0;min-height:46px;background:#21765e;color:white;font-weight:650;cursor:pointer}button.secondary{background:#e5efe5;color:#173f35}button.outline{border:1px solid #b7c9be;background:transparent;color:#173f35}button:disabled{opacity:.48;cursor:default}button.wide{width:100%;margin-top:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{flex-shrink:0}.guest{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:15px 0;border-top:1px solid #e3e9e0}.guest strong{display:block;overflow-wrap:anywhere}.guest .muted{display:block}.guest button{max-width:155px}.good{color:#21765e;font-weight:650}.bad{color:#9d3a26;font-weight:600}.notice{border:1px solid #d9dfd7;background:white;padding:12px;border-radius:9px;overflow-wrap:anywhere}.notice:empty{display:none}video{display:block;width:100%;max-height:280px;background:#15241d;border-radius:10px;object-fit:cover}a{color:#21765e}.demo{background:#fff1cc;color:#6d4c14}.statusline{display:flex;justify-content:space-between;gap:10px;align-items:center}.statusline span{font-size:13px;color:#576962}#results{margin-top:10px}#cameraPanel{padding:0;overflow:hidden}#cameraPanel>div{padding:12px}.entered{background:#edf5ed;padding:12px 8px;border-radius:8px}.pill{font-size:12px;font-weight:700;color:#21765e}.fullcount{font-size:23px;font-weight:750;letter-spacing:-.04em}@media(max-width:370px){.guest{grid-template-columns:1fr}.guest button{max-width:none}.top{align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" integrity="sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o" crossorigin="anonymous"></script>
+</head><body>
+<header><div><p>TEATRO MUSICAL · NILTON MACHADO</p><h1>Portaria · Histórias de Herói 3</h1><span>12/12/2026 · 19h · Teatro Maria Monteiro</span></div></header>
+<main><p id="notice" role="status" class="notice" aria-live="polite"></p>
+<section class="panel" id="login"><h2>Acesso da equipe</h2><p class="muted">Apenas contas autorizadas. A portaria não dá acesso aos valores, e-mails ou códigos das famílias.</p><form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required maxlength="128"><button id="loginBtn" class="wide" type="submit">Entrar na portaria</button></form><p><a href="./recuperar-senha.html">Esqueci minha senha</a></p><button id="demo" class="wide secondary" type="button">Experimentar demonstração</button></section>
+<section id="door" hidden><div class="panel top"><div><strong id="mode">Portaria online</strong><div class="muted" id="sync">Carregando…</div></div><button id="logout" class="outline" type="button">Sair</button></div>
+<p id="demoBanner" class="notice demo" hidden>Demonstração: nomes fictícios. Nenhum registro real será alterado.</p>
+<section class="panel"><h2>Localizar convidados</h2><div class="row"><button id="scan" type="button">Ler QR pela câmera</button><button id="stopCamera" class="secondary" type="button" hidden>Fechar câmera</button></div><p class="muted">Se a câmera não funcionar, copie o código ou procure pelo nome.</p>
+<form id="codeForm"><label for="code">Código do ingresso</label><input id="code" placeholder="BH3:..." autocomplete="off" spellcheck="false" maxlength="90" required><button id="codeBtn" class="wide secondary" type="submit">Conferir código</button></form>
+<form id="searchForm"><label for="search">Nome do convidado ou da família</label><input id="search" autocomplete="off" maxlength="150" placeholder="Digite um nome"><button id="searchBtn" class="wide secondary" type="submit">Buscar</button></form><button id="all" class="wide outline" type="button">Mostrar todos os confirmados</button></section>
+<section class="panel" id="cameraPanel" hidden><video id="video" autoplay playsinline muted></video><div class="muted">Aponte a câmera para o QR do ingresso, não para o QR de pagamento Pix. O processamento da imagem ocorre no próprio aparelho.</div></section>
+<section class="panel"><div class="statusline"><div><strong id="resultTitle">Convidados confirmados</strong><div id="count" class="fullcount">0 / 0</div><span>entradas registradas nesta lista</span></div><button id="refresh" class="outline" type="button">Atualizar</button></div><p class="muted" id="resultHint">Confira o nome e a meia-entrada, quando exigida. Marque apenas quem está efetivamente entrando.</p><div id="results"></div></section>
+<p class="muted">Sem internet? Use uma única lista nominal impressa como contingência. Não registre a mesma entrada nos dois controles sem conferência.</p></section></main>
+<script>
+"use strict";
+const BASE="https://feijoegkjleirfzbumnk.supabase.co",PUB="sb_publishable_pzytAyOPleWQVrTnzg22ew_qAcIgVQu",API=BASE+"/functions/v1/bilheteria-portaria";
+const $=id=>document.getElementById(id),UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let token=null,refreshToken=null,isDemo=false,busy=false,filter={code:null,query:null},guests=[],valid=true,stream=null,cameraEpoch=0,scanFrame=0,poll=null,lastScan=0,activeEpoch=0;
+let demoGuests=[{order_id:"demo",index:1,name:"Maria Silva",type:"full",family:"Família de exemplo",entered_at:null,revision:0},{order_id:"demo",index:2,name:"Carlos Silva",type:"full",family:"Família de exemplo",entered_at:null,revision:0},{order_id:"demo",index:3,name:"Pedro Silva",type:"half",family:"Família de exemplo",entered_at:null,revision:0}];
+function tell(s,kind=""){const n=$("notice");n.textContent=s;n.className="notice"+(kind?" "+kind:"")}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function setBusy(v){busy=v;for(const id of ["loginBtn","codeBtn","searchBtn","all","refresh"])$(id).disabled=v;for(const e of $("results").querySelectorAll("button"))e.disabled=v}
+async function fetchJSON(url,options){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(url,{...options,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
+async function auth(path,body,old){return fetchJSON(BASE+"/auth/v1/"+path,{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json",...(old?{Authorization:"Bearer "+old}:{})},body:JSON.stringify(body)})}
+function stopCam(){cameraEpoch++;cancelAnimationFrame(scanFrame);scanFrame=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("video").srcObject=null;$("cameraPanel").hidden=true;$("stopCamera").hidden=true;$("scan").disabled=false}
+function clearSession(){activeEpoch++;stopCam();if(poll)clearInterval(poll);poll=null;token=refreshToken=null;isDemo=false;guests=[];valid=true;filter={code:null,query:null};$("results").replaceChildren();$("code").value=$("search").value=$("password").value="";$("login").hidden=false;$("door").hidden=true;setBusy(false)}
+async function request(body){
+ const epoch=activeEpoch;
+ const go=()=>fetchJSON(API,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
+ let r=await go();
+ if(epoch!==activeEpoch)throw Error("session_changed");
+ if(r.status===401&&refreshToken){const renew=await auth("token?grant_type=refresh_token",{refresh_token:refreshToken});if(epoch!==activeEpoch)throw Error("session_changed");if(renew.status===200&&typeof renew.data.access_token==="string"){token=renew.data.access_token;refreshToken=renew.data.refresh_token||refreshToken;r=await go()}}
+ if(epoch!==activeEpoch)throw Error("session_changed");
+ if(r.status===401||r.status===403){clearSession();throw Error(r.status===403?"not_authorized":"unauthenticated")}
+ if(!r.data?.ok)throw Error(r.data?.error||"server_unavailable");
+ return r.data;
+}
+const errors={not_authorized:"Sua conta não está autorizada para a portaria.",unauthenticated:"Sessão expirada. Entre novamente.",ticket_not_found:"Ingresso não encontrado nesta apresentação.",payment_not_confirmed:"O pagamento não está confirmado. Não libere a entrada.",state_changed:"Outro aparelho alterou esta entrada. A lista foi atualizada.",invalid_input:"Confira o código informado.",invalid_guest:"Convidado não encontrado.",server_unavailable:"Serviço indisponível. Não marque a entrada sem confirmação."};
+function explain(e){return errors[e.message]||"Não foi possível concluir. Confira sua conexão e atualize."}
+function render(){
+ $("results").replaceChildren();
+ $("resultTitle").textContent=!valid?"Ingresso não confirmado":filter.code?"Convidados do ingresso":filter.query?"Resultado da busca":"Convidados confirmados";
+ const done=guests.filter(g=>g.entered_at).length;
+ $("count").textContent=done+" / "+guests.length;
+ if(!valid){$("results").append(el("p","Não libere a entrada. Consulte a organização.","bad"));return}
+ if(!guests.length){$("results").append(el("p","Nenhum convidado confirmado nesta lista.","muted"));return}
+ for(const g of guests){
+ const row=el("div",undefined,"guest"+(g.entered_at?" entered":"")),left=el("div"),name=el("strong",g.name);
+ left.append(name,el("span",g.family+" · "+(g.type==="half"?"Meia-entrada":"Inteira"),"muted"),el("span","Pessoa "+g.index+" deste pedido","muted"));
+ if(g.entered_at)left.append(el("span","✓ Entrada registrada às "+new Date(g.entered_at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),"pill"));
+ const b=el("button",g.entered_at?"Corrigir entrada":"Registrar entrada",g.entered_at?"outline":"");b.type="button";b.disabled=busy;b.addEventListener("click",()=>mark(g));
+ row.append(left,b);$("results").append(row);
+ }
+}
+async function load(silent=false){
+ if(busy||(!isDemo&&!token))return;const epoch=activeEpoch;setBusy(true);if(!silent)tell("Consultando a lista…");
+ try{
+ let r;if(isDemo){const term=(filter.query||"").toLowerCase();r={valid:true,guests:demoGuests.filter(g=>!term||(g.name+" "+g.family).toLowerCase().includes(term))}}else r=await request({action:"list",...filter});
+ if(epoch!==activeEpoch)return;
+ guests=Array.isArray(r.guests)?r.guests:[];valid=r.valid===true;
+ $("sync").textContent=(isDemo?"Dados fictícios":"Sincronizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}));
+ if(!silent)tell(!valid?"Ingresso inválido ou pagamento não confirmado.":filter.code?"QR conferido. Marque somente os presentes.":"",valid?"good":"bad");
+ }catch(e){if(epoch===activeEpoch){guests=[];valid=false;$("sync").textContent="Sem confirmação atual";tell(explain(e),"bad")}else if(e.message!=="session_changed")tell(explain(e),"bad")}
+ finally{if(epoch===activeEpoch){setBusy(false);render()}}
+}
+async function mark(g){
+ if(busy||(!isDemo&&!token)||!valid)return;
+ const entering=!g.entered_at;
+ if(!entering&&!confirm("Desfazer a entrada de "+g.name+"? A correção ficará registrada."))return;
+ const epoch=activeEpoch;setBusy(true);tell(entering?"Registrando entrada…":"Corrigindo registro…");
+ let notice="",kind="good";
+ try{
+ let r;if(isDemo){const x=demoGuests.find(x=>x.index===g.index);x.entered_at=entering?new Date().toISOString():null;x.revision++;r={changed:true}}else r=await request({action:"mark",order_id:g.order_id,index:g.index,entered:entering,revision:g.revision});
+ if(epoch!==activeEpoch)return;
+ notice=entering?(r.changed?"Entrada registrada: "+g.name:"Esta entrada já estava registrada."):"Registro corrigido.";
+ }catch(e){notice=explain(e);kind="bad"}
+ finally{if(epoch===activeEpoch){setBusy(false);await load(true);if(epoch===activeEpoch&&valid)tell(notice,kind)}else if(notice)tell(notice,kind)}
+}
+function openDoor(demo){isDemo=demo;$("login").hidden=true;$("door").hidden=false;$("demoBanner").hidden=!demo;$("mode").textContent=demo?"Modo demonstração":"Portaria online";$("scan").disabled=demo;filter={code:null,query:null};if(poll)clearInterval(poll);poll=setInterval(()=>{if(!document.hidden&&!stream&&!isDemo&&!busy&&token)void load(true)},5000)}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(busy||!$("loginForm").reportValidity())return;setBusy(true);tell("Entrando…");try{const r=await auth("token?grant_type=password",{email:$("email").value.trim(),password:$("password").value});if(r.status!==200||typeof r.data?.access_token!=="string")throw Error("unauthenticated");activeEpoch++;token=r.data.access_token;refreshToken=r.data.refresh_token||null;openDoor(false);setBusy(false);await load()}catch(e){tell(e.message==="unauthenticated"?"E-mail ou senha inválidos.":explain(e),"bad")}finally{$("password").value="";setBusy(false)}});
+$("demo").addEventListener("click",()=>{if(busy)return;activeEpoch++;demoGuests.forEach(x=>{x.entered_at=null;x.revision=0});openDoor(true);void load()});
+$("logout").addEventListener("click",async()=>{const old=token;clearSession();tell("");if(old)try{await auth("logout?scope=local",{},old)}catch{}});
+function codeValue(s){const raw=s.trim().replace(/^BH3:/i,"");return UUID.test(raw)?raw.toLowerCase():null}
+async function checkCode(s){if(busy)return;const code=codeValue(s);if(!code){tell("Este não é um código de ingresso BH3 válido.","bad");return}stopCam();if(isDemo){tell("Use a busca de nomes na demonstração.","good");return}filter={code,query:null};$("code").value="BH3:"+code;$("search").value="";await load()}
+$("codeForm").addEventListener("submit",e=>{e.preventDefault();void checkCode($("code").value)});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();if(busy)return;stopCam();filter={code:null,query:$("search").value.trim()||null};$("code").value="";void load()});
+$("all").addEventListener("click",()=>{if(busy)return;stopCam();filter={code:null,query:null};$("code").value=$("search").value="";void load()});
+$("refresh").addEventListener("click",()=>load());
+$("stopCamera").addEventListener("click",stopCam);
+$("scan").addEventListener("click",async()=>{
+ if(isDemo||busy||stream)return;
+ if(!navigator.mediaDevices?.getUserMedia||typeof window.jsQR!=="function"){tell("Leitor de câmera indisponível neste navegador. Use o código ou a busca por nome.","bad");return}
+ const generation=++cameraEpoch;$("scan").disabled=true;$("stopCamera").hidden=false;try{
+ const local=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:960}},audio:false});
+ if(generation!==cameraEpoch||!token){local.getTracks().forEach(t=>t.stop());return}
+ stream=local;const video=$("video");video.srcObject=stream;$("cameraPanel").hidden=false;await video.play();if(generation!==cameraEpoch)return;
+ tell("Aponte a câmera para o QR Code do ingresso.");
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});lastScan=0;
+ function tick(ts){if(generation!==cameraEpoch||!stream)return;
+ if(ts-lastScan>=220&&video.readyState>=2&&video.videoWidth&&video.videoHeight){lastScan=ts;try{
+ const scale=Math.min(1,720/Math.max(video.videoWidth,video.videoHeight));canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const found=window.jsQR(img.data,img.width,img.height,{inversionAttempts:"dontInvert"});
+ if(found&&/^BH3:/i.test(found.data)&&codeValue(found.data)){void checkCode(found.data);return}
+ if(found)tell("Este QR não é de um ingresso desta apresentação.","bad");
+ }catch{stopCam();tell("Não foi possível ler pela câmera. Use a busca por nome.","bad");return}}
+ scanFrame=requestAnimationFrame(tick)}
+ scanFrame=requestAnimationFrame(tick);
+ }catch{if(generation===cameraEpoch){stopCam();tell("Não foi possível acessar a câmera. Permita o acesso ou use a busca por nome.","bad")}}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if(token&&!busy)void load(true)});
+window.addEventListener("pagehide",stopCam);
+</script></body></html>
