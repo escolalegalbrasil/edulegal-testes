@@ -75,7 +75,7 @@ function setSignupMode(enabled){
  $("password").value="";$("confirmPassword").value="";
 }
 function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v;$("firstAccess").disabled=v;$("email").readOnly=v;$("password").readOnly=v;$("confirmPassword").readOnly=v;if(snapshot)updateSaleButtons()}
-function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",families_incomplete:"Cadastre todas as 17 famílias antes de abrir as vendas.",private_test_active:"Encerre o teste privado antes de abrir as vendas.",test_orders_pending:"Ainda há pedidos de teste a regularizar. Confirme os reembolsos ou a expiração antes de abrir as vendas.",ticket_not_found:"Ingresso não encontrado nesta apresentação.",family_has_orders:"Esta família já possui pedidos. A identificação foi preservada.",event_finished:"O evento já aconteceu.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
+function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",families_incomplete:"Cadastre todas as 17 famílias antes de abrir as vendas.",private_test_active:"Encerre o teste privado antes de abrir as vendas.",test_orders_pending:"Ainda há pedidos de teste a regularizar. Confirme os reembolsos ou a expiração antes de abrir as vendas.",ticket_not_found:"Ingresso não encontrado nesta apresentação.",family_has_orders:"Esta família já possui pedidos. A identificação foi preservada.",event_finished:"O evento já aconteceu.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira os dados e tente novamente.",email_not_enabled:"O envio automático está desativado.",payment_not_confirmed:"Este pedido não está mais com pagamento confirmado.",email_job_not_found:"Não há registro de envio para este pedido.",email_not_resendable:"O envio já está na fila, em processamento ou precisa de conferência.",email_wait:"Aguarde pelo menos dois minutos após o último envio e atualize o painel.",read_only:"Esta operação só está disponível no painel oficial."})[code]||"Não foi possível concluir. Tente novamente."}
 async function fetchJSON(url,opts){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(url,{...opts,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
 async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({...body,validation:VALIDACAO})});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
 function reset(){$("verifyPanel").hidden=true;$("entryCode").value="";$("verificationResult").replaceChildren();$("salesControls").hidden=true;token=null;snapshot=null;isDemo=false;loadedAt=null;$("dashboard").hidden=true;$("login").hidden=false;$("password").value="";for(const x of ["families","orders","doorList"])$(x).replaceChildren();for(const x of ["sold","held","free","revenue","doorCount","printMeta"])$(x).textContent="";}
@@ -126,6 +126,27 @@ function renderFamilies(){
  body.append(tr);
  }
 }
+async function ticketAction(o,action,button){
+ if(busy||isDemo||VALIDACAO||!token||o.status!=="paid"||!UUID.test(o.id))return;
+ const resend=action==="resend_ticket";
+ if(resend&&!window.confirm("Reenviar o ingresso deste pedido para "+o.buyer_email+"? Não será gerada uma nova cobrança."))return;
+ const activeToken=token;button.disabled=true;setBusy(true);
+ try{
+  const result=await admin({action,order_id:o.id});
+  if(token!==activeToken)return;
+  if(resend){
+   await load();
+   msg("Reenvio solicitado. O ingresso será enviado ao e-mail cadastrado. Confira o status e aguarde alguns minutos.","good");
+  }else{
+   const link=new URL(result.link);
+   if(link.origin!=="https://escolalegalbrasil.github.io"||link.pathname!=="/edulegal-testes/bilheteria/"||link.search||!link.hash.startsWith("#pedido="))throw Error("invalid_link");
+   const q=new URLSearchParams(link.hash.slice(1));
+   if(q.get("pedido")!==o.id||!UUID.test(q.get("chave")||""))throw Error("invalid_link");
+   await copyValue(link.href,"Link do ingresso copiado. Envie somente ao comprador identificado.");
+  }
+ }catch(e){if(token===activeToken)msg(authMessage(e.message),"error")}
+ finally{setBusy(false);if(button.isConnected)button.disabled=false}
+}
 function renderOrders(){
  const body=$("orders");body.replaceChildren();const filter=$("filter").value;
  const data=snapshot.orders.filter(o=>filter==="all"||(filter==="pending"?["creating","pending"].includes(o.status):filter==="other"?["expired","canceled","failed","refunded"].includes(o.status):o.status===filter));
@@ -137,6 +158,13 @@ function renderOrders(){
  if(es==="sent"&&o.email_sent_at)em.append(el("div",new Date(o.email_sent_at).toLocaleString("pt-BR"),"muted"));
  if(es==="queued"&&!snapshot.event.email_enabled&&!isDemo)em.append(el("div","Envio desativado","muted"));
  if((es==="failed"||es==="review")&&o.email_error)em.append(el("div","Código: "+o.email_error,"muted"));
+ if(!isDemo&&!VALIDACAO&&o.status==="paid"&&UUID.test(o.id)){
+  const actions=el("div");actions.style.cssText="display:grid;gap:7px;margin-top:10px;min-width:148px";
+  const resend=btn("Reenviar ingresso",()=>ticketAction(o,"resend_ticket",resend));resend.disabled=!snapshot.event.email_enabled||!["sent","failed"].includes(es)||!o.buyer_email;
+  if(resend.disabled)resend.title="Disponível após conclusão ou falha do envio automático.";
+  const copy=btn("Copiar link do ingresso",()=>ticketAction(o,"copy_ticket_link",copy));
+  actions.append(resend,copy);em.append(actions);
+ }
  body.append(r)}
 }
 function renderDoor(){
