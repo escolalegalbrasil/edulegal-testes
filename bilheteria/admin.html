@@ -25,7 +25,7 @@
 </section>
 <section id="dashboard" hidden>
 <div class="panel dashboardbar"><div class="actions space"><div><h2 id="modeTitle">Visão geral</h2><p id="updated" class="muted" style="margin:0"></p></div><div class="actions"><button id="refresh" type="button" class="btn secondary">Atualizar</button><button id="logout" type="button" class="btn secondary">Sair</button></div></div></div>
-<section id="salesControls" class="panel screen-only" hidden><h2>Gerenciar vendas</h2><p id="salesSummary" class="muted"></p><div class="actions"><button id="toggleSales" class="btn" type="button">Abrir vendas</button><button id="releaseSurplus" class="btn secondary" type="button">Liberar ingressos excedentes</button></div><p class="muted" style="margin:12px 0 0">Na primeira etapa, cada família tem 10 ingressos reservados. A liberação de excedentes é definitiva: o saldo passa a ser compartilhado, com até 10 ingressos por pedido, até atingir os 170 lugares. Fechar vendas impede novos pedidos, mas preserva os pedidos existentes.</p></section>
+<section id="salesControls" class="panel screen-only" hidden><h2>Gerenciar vendas</h2><p id="salesSummary" class="muted"></p><p id="privateTestNotice" class="muted" hidden></p><div class="actions"><button id="toggleSales" class="btn" type="button">Abrir vendas</button><button id="releaseSurplus" class="btn secondary" type="button">Liberar ingressos excedentes</button><button id="endPrivateTest" class="btn secondary" type="button" hidden>Encerrar teste privado</button></div><p class="muted" style="margin:12px 0 0">Na primeira etapa, cada família tem 10 ingressos reservados. A liberação de excedentes é definitiva: o saldo passa a ser compartilhado, com até 10 ingressos por pedido, até atingir os 170 lugares. Fechar vendas impede novos pedidos, mas preserva os pedidos existentes.</p></section>
 <div class="tiles screen-only">
 <div class="tile"><span>Ingressos pagos</span><strong id="sold">—</strong></div>
 <div class="tile"><span>Reservados / em análise</span><strong id="held">—</strong></div>
@@ -75,7 +75,7 @@ function setSignupMode(enabled){
  $("password").value="";$("confirmPassword").value="";
 }
 function setBusy(v){busy=v;$("refresh").disabled=v;$("loginBtn").disabled=v;$("firstAccess").disabled=v;$("email").readOnly=v;$("password").readOnly=v;$("confirmPassword").readOnly=v}
-function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",families_incomplete:"Cadastre todas as 17 famílias antes de abrir as vendas.",ticket_not_found:"Ingresso não encontrado nesta apresentação.",family_has_orders:"Esta família já possui pedidos. A identificação foi preservada.",event_finished:"O evento já aconteceu.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
+function authMessage(code){return ({unauthenticated:"Sessão encerrada. Entre novamente.",not_authorized:"Este usuário ainda não tem autorização para administrar a bilheteria.",duplicate_family:"Já existe uma família com esse nome.",families_incomplete:"Cadastre todas as 17 famílias antes de abrir as vendas.",private_test_active:"Encerre o teste privado antes de abrir as vendas.",test_orders_pending:"Ainda há pedidos de teste a regularizar. Confirme os reembolsos ou a expiração antes de abrir as vendas.",ticket_not_found:"Ingresso não encontrado nesta apresentação.",family_has_orders:"Esta família já possui pedidos. A identificação foi preservada.",event_finished:"O evento já aconteceu.",sales_must_be_closed:"A identificação só pode ser alterada com as vendas fechadas.",invalid_input:"Confira o nome e tente novamente."})[code]||"Não foi possível concluir. Tente novamente."}
 async function fetchJSON(url,opts){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(url,{...opts,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});return {status:r.status,data:await r.json()}}finally{clearTimeout(t)}}
 async function admin(body){const r=await fetchJSON(ADMIN,{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({...body,validation:VALIDACAO})});if(r.status===401){reset();throw new Error("unauthenticated")}if(r.status===403){reset();throw new Error("not_authorized")}if(!r.data?.ok)throw new Error(r.data?.error||"server_unavailable");return r.data}
 function reset(){$("verifyPanel").hidden=true;$("entryCode").value="";$("verificationResult").replaceChildren();$("salesControls").hidden=true;token=null;snapshot=null;isDemo=false;loadedAt=null;$("dashboard").hidden=true;$("login").hidden=false;$("password").value="";for(const x of ["families","orders","doorList"])$(x).replaceChildren();for(const x of ["sold","held","free","revenue","doorCount","printMeta"])$(x).textContent="";}
@@ -115,12 +115,14 @@ function renderFamilies(){
  for(const f of snapshot.families){
  const tr=el("tr"),s=rowStats(f.slot),d=td(tr,undefined,"family-name");
  const title=el("strong",f.label);d.append(title);
- if(!f.enabled)d.append(el("div","Ainda não cadastrada","muted"));
- if(!VALIDACAO&&!isDemo&&!snapshot.event.sales_open){
+ const privateFamily=!VALIDACAO&&f.slot===18;const privateActive=privateFamily&&f.enabled&&Date.parse(f.private_test_until)>Date.now();
+ if(privateFamily)d.append(el("div",privateActive?"Somente testes · cota temporária dentro dos 170":"Testes encerrados ou expirados","muted"));
+ else if(!f.enabled)d.append(el("div","Ainda não cadastrada","muted"));
+ if(!privateFamily&&!VALIDACAO&&!isDemo&&!snapshot.event.sales_open){
  const edit=btn("Editar nome",()=>{const group=el("div",undefined,"editrow"),inp=el("input");inp.maxLength=150;inp.value=f.enabled?f.label:"";inp.placeholder="Nome do aluno";inp.setAttribute("aria-label","Nome do aluno");group.append(inp,btn("Salvar",async()=>{if(!inp.value.trim())return;try{await admin({action:"set_family",slot:f.slot,label:inp.value.trim()});await load();msg("Família atualizada.","good")}catch(e){msg(authMessage(e.message),"error")}}),btn("Cancelar",renderFamilies));d.replaceChildren(group);inp.focus()});const editWrap=el("div",undefined,"muted");editWrap.append(edit);d.append(editWrap);
  }
- td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(snapshot.event.release_surplus?Math.max(0,snapshot.event.capacity-snapshot.orders.filter(o=>o.status==="paid"||heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0)):Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
- const link=td(tr);if(f.enabled){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));if(!isDemo&&!VALIDACAO)link.append(el("br"),btn("Copiar mensagem",()=>copyFamilyMessage(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
+ td(tr,String(s.paid),"num payed");td(tr,String(s.held),"num pending");td(tr,String(privateFamily?(privateActive?Math.max(0,Math.min(f.quota-s.paid-s.held,snapshot.event.capacity-snapshot.orders.filter(o=>o.status==="paid"||heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0))):0):snapshot.event.release_surplus?Math.max(0,snapshot.event.capacity-snapshot.orders.filter(o=>o.status==="paid"||heldStates.has(o.status)).reduce((a,o)=>a+o.quantity,0)):Math.max(0,f.quota-s.paid-s.held)),"num");td(tr,money(s.amount),"num");
+ const link=td(tr);if(f.enabled&&(!privateFamily||privateActive)){const code=isDemo?["AB234CD567","EF345GH678","JK456MN789","PQ567RS234","TU678VW345"][f.slot-1]:f.access_code;if(familyCodePattern.test(code||"")){const label=el("strong",formatCode(code));label.style.fontFamily="monospace";label.style.whiteSpace="nowrap";link.append(label,el("br"),btn(isDemo?"Exemplo":"Copiar código",()=>copyCode(f)));if(!isDemo&&!VALIDACAO&&!privateFamily)link.append(el("br"),btn("Copiar mensagem",()=>copyFamilyMessage(f)));}else link.append(el("span","Código indisponível","muted"));}else link.append(el("span","—","muted"));
  body.append(tr);
  }
 }
@@ -155,16 +157,28 @@ function render(){
  $("sold").textContent=paid+" / "+cap;$("held").textContent=String(held);$("free").textContent=String(Math.max(0,cap-paid-held));$("revenue").textContent=money(amount);
  $("paidbar").style.width=Math.min(100,100*paid/cap)+"%";$("reservedbar").style.width=Math.min(100,100*held/cap)+"%";$("progressText").textContent=paid+" pagos · "+held+" reservados/em análise · "+Math.max(0,cap-paid-held)+" disponíveis";
  $("salesControls").hidden=isDemo||VALIDACAO;$("verifyPanel").hidden=isDemo;
- const enrolled=snapshot.families.filter(f=>f.enabled).length;
+ const enrolled=snapshot.families.filter(f=>f.enabled&&f.slot<=17).length;
  $("salesSummary").textContent=enrolled+" de 17 famílias cadastradas · "+(snapshot.event.sales_open?"Vendas abertas":"Vendas fechadas")+" · "+(snapshot.event.release_surplus?"Etapa 2: saldo compartilhado":"Etapa 1: cotas individuais");
  
  $("toggleSales").textContent=snapshot.event.sales_open?"Fechar vendas":"Abrir vendas reais";
- $("toggleSales").disabled=isDemo||(!snapshot.event.sales_open&&enrolled!==17);
- $("releaseSurplus").disabled=isDemo||enrolled!==17||snapshot.event.release_surplus;
+ updateSaleButtons();
  $("releaseSurplus").textContent=snapshot.event.release_surplus?"Excedentes já liberados":"Liberar ingressos excedentes";
  $("saldoHead").textContent=snapshot.event.release_surplus?"Saldo geral":"Saldo da família";
  $("emailSummary").textContent=isDemo?"Demonstração do status de e-mail.":snapshot.event.email_enabled?"Envio automático ativo. O status “Aceito pelo Resend” indica aceite do provedor, não leitura ou entrega garantida.":"Envio automático preparado, mas ainda desativado. A confirmação de ingressos funciona independentemente do e-mail.";
  renderFamilies();renderOrders();renderDoor();
+}
+function updateSaleButtons(){
+ if(!snapshot)return;
+ const enrolled=snapshot.families.filter(f=>f.enabled&&f.slot<=17).length;
+ const own=snapshot.families.find(f=>f.slot===18);
+ const testActive=!VALIDACAO&&!isDemo&&!snapshot.event.sales_open&&own?.enabled&&Date.parse(own.private_test_until)>Date.now();
+ const pending=!VALIDACAO&&snapshot.event.test_orders_pending===true;
+ $("privateTestNotice").hidden=!(testActive||pending);
+ $("privateTestNotice").textContent=(testActive?"Teste privado ativo somente para a organização até "+new Date(own.private_test_until).toLocaleString("pt-BR")+". Cota de 15 dentro dos 170. ":"")+(pending?"Existem pedidos de teste ainda não regularizados. A abertura oficial está bloqueada.":"");
+ $("endPrivateTest").hidden=VALIDACAO||isDemo||snapshot.event.sales_open||!own?.enabled;
+ $("endPrivateTest").disabled=busy;
+ $("toggleSales").disabled=busy||isDemo||(!snapshot.event.sales_open&&(enrolled!==17||testActive||pending));
+ $("releaseSurplus").disabled=busy||isDemo||enrolled!==17||snapshot.event.release_surplus||testActive||pending;
 }
 async function updateSales(release){
  if(VALIDACAO||isDemo||busy||!snapshot)return;
@@ -174,10 +188,11 @@ async function updateSales(release){
  setBusy(true);$("toggleSales").disabled=$("releaseSurplus").disabled=true;
  try{await admin({action:"set_sales",open,release});await load();msg(release?"Excedentes liberados.":open?"Vendas reais abertas.":"Vendas fechadas.","good")}
  catch(e){msg(authMessage(e.message),"error");try{await load()}catch{}}
- finally{setBusy(false);if(snapshot){$("toggleSales").disabled=isDemo||(!snapshot.event.sales_open&&snapshot.families.filter(f=>f.enabled).length!==17);$("releaseSurplus").disabled=isDemo||snapshot.event.release_surplus||snapshot.families.filter(f=>f.enabled).length!==17}}
+ finally{setBusy(false);updateSaleButtons()}
 }
 $("toggleSales").addEventListener("click",()=>updateSales(false));
 $("releaseSurplus").addEventListener("click",()=>updateSales(true));
+$("endPrivateTest").addEventListener("click",async()=>{if(VALIDACAO||isDemo||busy||!snapshot||snapshot.event.sales_open)return;if(!confirm("Encerrar novas compras de teste? Os pedidos existentes devem ser reembolsados ou regularizados antes de abrir as vendas."))return;setBusy(true);updateSaleButtons();try{await admin({action:"set_sales",open:false,release:false});await load();msg("Teste privado encerrado.","good")}catch(e){msg(authMessage(e.message),"error")}finally{setBusy(false);updateSaleButtons()}});
 async function load(){if(isDemo){snapshot=sample();render();return}const r=await admin({action:"snapshot"});if(r.data?.event?.slug!==(VALIDACAO?"bilheteria-validacao-integral-2026":"historias-de-heroi-3-2026"))throw Error("wrong_event");snapshot=r.data;render()}
 $("firstAccess").addEventListener("click",()=>{if(busy)return;setSignupMode(!signupMode);msg("")});
 $("loginForm").addEventListener("submit",async e=>{
