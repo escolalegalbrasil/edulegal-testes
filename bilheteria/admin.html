@@ -174,7 +174,7 @@ function updateSaleButtons(){
  const testActive=!VALIDACAO&&!isDemo&&!snapshot.event.sales_open&&own?.enabled&&Date.parse(own.private_test_until)>Date.now();
  const pending=!VALIDACAO&&snapshot.event.test_orders_pending===true;
  $("privateTestNotice").hidden=!(testActive||pending);
- $("privateTestNotice").textContent=(testActive?"Teste privado ativo somente para a organização até "+new Date(own.private_test_until).toLocaleString("pt-BR")+". Cota de 15 dentro dos 170. ":"")+(pending?"Existem pedidos de teste ainda não regularizados. A abertura oficial está bloqueada.":"");
+ $("privateTestNotice").textContent=(testActive?"Teste privado ativo somente para a organização até "+new Date(own.private_test_until).toLocaleString("pt-BR")+". Cota de "+own.quota+" dentro dos 170. ":"")+(pending?"Existem pedidos de teste ainda não regularizados. A abertura oficial está bloqueada.":"");
  $("endPrivateTest").hidden=VALIDACAO||isDemo||snapshot.event.sales_open||!own?.enabled;
  $("endPrivateTest").disabled=busy;
  $("toggleSales").disabled=busy||isDemo||(!snapshot.event.sales_open&&(enrolled!==17||testActive||pending));
