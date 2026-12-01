@@ -13,7 +13,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a17e34;outline-offset:3px}a{color:var(--green)}[hidden]{display:none!important}
 .wrap{max-width:660px;margin:auto;padding:0 18px}.hero{background:var(--deep);color:#fffaf1;padding:35px 0 44px;border-bottom:3px solid var(--gold)}.brand{font-size:13px;letter-spacing:.055em;color:#e3d7b9;font-weight:600;margin:0 0 20px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin:0 0 9px;font-weight:700}h1,h2,p{margin-top:0}h1{font-family:Georgia,serif;font-size:clamp(2.3rem,7vw,3.5rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 7px;font-weight:500}.subtitle{font-family:Georgia,serif;font-size:clamp(1.1rem,4vw,1.4rem);color:#e7d5a7;margin:0 0 23px}.details{font-size:14px;line-height:1.8;color:#e4eae4;margin:0}.test-strip{background:#f9e9bd;color:#654909;font-size:13px;padding:11px 18px;text-align:center;border-bottom:1px solid #e8d39b}.test-strip strong{font-weight:750}.main{padding:24px 18px 32px}.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:22px;margin:0 0 15px}.panel h2{font-size:19px;letter-spacing:-.025em;margin-bottom:7px}.small{font-size:13px;color:var(--muted);margin:0 0 13px}.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 15px}.price{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:14px 17px}.price span{font-size:13px;color:var(--muted);display:block}.price strong{font-size:26px;font-weight:700;letter-spacing:-.045em}.family{display:flex;align-items:start;justify-content:space-between;gap:14px}.family h2{margin-bottom:4px}.quota{font-size:12px;color:var(--green);background:var(--soft);padding:6px 10px;border-radius:8px;font-weight:650;text-align:center;white-space:nowrap}
 .step{display:flex;align-items:center;gap:10px;margin-bottom:8px}.step span{background:var(--soft);color:var(--green);font-weight:700;font-size:13px;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;flex:none}.step h2{margin:0}.field{margin-top:15px}label{display:block;font-size:14px;font-weight:650;margin-bottom:6px}input,select,textarea{display:block;width:100%;min-height:46px;border:1px solid #b9c8be;border-radius:9px;background:#fff;padding:11px 12px;color:var(--ink);font-size:16px}input::placeholder,textarea::placeholder{color:#78857f}input[readonly],textarea[readonly]{background:#f3f6f1}textarea{resize:vertical;min-height:92px}
-.guest{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px;align-items:end;padding:13px 0;border-top:1px solid var(--line)}.guest label{font-size:12px}.guest input,.guest select{min-width:0;padding:10px}.guest select{font-size:15px}.guest-top{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:-3px}.remove{padding:4px 6px;border:none;background:transparent;color:var(--error);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.buyer-ticket{margin-top:18px;padding:14px;border:1px solid #cbdccd;border-radius:11px;background:#f1f6ef}.buyer-ticket .attend{display:flex;gap:10px;align-items:center;margin:0;font-size:15px;font-weight:650;cursor:pointer}.buyer-ticket .attend input{flex:none;width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--green)}.buyer-ticket .field{margin-top:12px}.buyer-ticket .small{margin:8px 0 0}#guestEmpty{margin:12px 0 3px}.review-list{list-style:none;padding:0;margin:0 0 14px}.review-list li{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.review-list li span:first-child{overflow-wrap:anywhere}.review-list li span:last-child{flex:none;color:var(--muted);font-size:13px}.review-list .self{color:var(--green);font-weight:650}.guest{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px;align-items:end;padding:13px 0;border-top:1px solid var(--line)}.guest label{font-size:12px}.guest input,.guest select{min-width:0;padding:10px}.guest select{font-size:15px}.guest-top{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:-3px}.remove{padding:4px 6px;border:none;background:transparent;color:var(--error);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .btn{border:none;border-radius:10px;min-height:48px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;gap:6px;text-align:center;text-decoration:none}.primary{background:var(--green);color:white}.primary:hover:not(:disabled){background:#174b3a}.secondary{background:transparent;border:1px solid #a9b9ae;color:var(--green)}.wide{width:100%}.add{margin-top:9px}.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:5px 0 15px}.summary span{display:block;font-size:13px;color:var(--muted)}.summary strong{font-size:29px;letter-spacing:-.045em}.summary .right{text-align:right}.agreement{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;margin:14px 0 18px}.agreement input{width:19px;min-height:19px;height:19px;margin-top:3px;flex:none;accent-color:var(--green)}.note{padding:11px 13px;background:#f1f4ed;border-radius:8px;font-size:13px;color:var(--muted);margin:12px 0}.message{padding:13px 14px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;background:var(--white);font-size:14px}.message.error{color:var(--error);border-color:#e7bbb1;background:#fff2ee}.message.good{color:var(--green);border-color:#b7d2bd;background:var(--soft)}.receipt-title{font-size:23px!important}.receipt-status{font-weight:700;color:var(--green)}.receipt-status.pending{color:#775a17}.receipt-status.problem{color:var(--error)}.receipt-amount{font-size:34px;letter-spacing:-.05em;font-weight:700;margin:0 0 10px}.button-stack{display:grid;gap:9px;margin:12px 0}.receipt-link{font-size:13px;text-align:center;display:block;margin:12px 0}.footer{text-align:center;font-size:12px;color:var(--muted);padding:5px 18px 35px}.footer strong{color:var(--ink)}.subtle{font-size:12px;color:var(--muted)}.spaced{margin-top:15px}.center{text-align:center}
 @media(max-width:380px){.panel{padding:15px}.wrap{padding-left:13px;padding-right:13px}.main{padding-top:17px}.hero{padding-top:27px;padding-bottom:31px}.guest{grid-template-columns:minmax(0,1fr) 99px}.quota{white-space:normal}}
 
@@ -34,14 +34,23 @@
 <section class="panel"><div class="step"><span>1</span><h2>Quem está comprando?</h2></div>
 <div class="field"><label for="buyerName">Nome completo do comprador</label><input id="buyerName" autocomplete="name" maxlength="150" minlength="2" required placeholder="Nome e sobrenome"></div>
 <div class="field"><label for="buyerEmail">E-mail do comprador</label><input id="buyerEmail" type="email" autocomplete="email" maxlength="254" required placeholder="voce@exemplo.com"></div>
-<p class="small spaced">Não é necessário criar uma conta. O comprador também deve ser incluído abaixo, caso vá assistir.</p>
+<p class="small spaced">O ingresso será enviado para este e-mail. Não é necessário criar uma conta.</p>
+<div class="buyer-ticket">
+<label class="attend" for="buyerAttend"><input id="buyerAttend" type="checkbox" checked><span>Também vou assistir à apresentação</span></label>
+<div id="buyerTicketFields" class="field"><label for="buyerType">Tipo do seu ingresso</label><select id="buyerType"><option value="full">Inteira</option><option value="half">Meia-entrada</option></select></div>
+<p id="buyerTicketHint" class="small" aria-live="polite">Seu ingresso já está incluído. Não precisa repetir seu nome abaixo.</p>
+</div>
 </section>
-<section class="panel"><div class="step"><span>2</span><h2>Quem vai assistir?</h2></div><p class="small">Informe o nome de cada convidado e escolha o tipo de ingresso. Se for meia-entrada, apresente a comprovação na portaria, quando exigida.</p>
+<section class="panel"><div class="step"><span>2</span><h2 id="guestHeading">Mais alguém vai assistir com você?</h2></div><p class="small" id="guestHelp">Adicione somente as outras pessoas que vão assistir. Seu ingresso já está incluído acima.</p>
+<p id="guestEmpty" class="small">Nenhum convidado adicional. Você pode continuar apenas com seu ingresso.</p>
 <div id="guests"></div>
 <button class="btn secondary wide add" id="addGuest" type="button">+ Adicionar convidado</button>
 </section>
 <section class="panel"><div class="step"><span>3</span><h2>Confira e pague</h2></div><p class="small">O pagamento será por Pix, processado pelo Mercado Pago.</p>
-<div class="summary"><div><span id="countSummary">1 ingresso</span><span id="typeSummary">1 inteira</span></div><div class="right"><span>Total</span><strong id="total">R$ 50,00</strong></div></div>
+<ul id="reviewGuests" class="review-list" aria-label="Ingressos do pedido"></ul>
+<p class="small">Para meia-entrada, apresente a comprovação na portaria, quando exigida.</p>
+<p id="limitHint" class="small" role="status" hidden></p>
+<div class="summary" aria-live="polite"><div><span id="countSummary">1 ingresso</span><span id="typeSummary">1 inteira</span></div><div class="right"><span>Total</span><strong id="total">R$ 50,00</strong></div></div>
 <label class="agreement" for="agree"><input id="agree" type="checkbox" required><span>Conferi os nomes e tipos de ingresso. Sei que a compra só será confirmada após a aprovação do pagamento.</span></label>
 <button id="buy" class="btn primary wide" type="submit">Gerar Pix</button>
 <p class="subtle center spaced">Os nomes dos convidados serão utilizados na lista nominal de entrada. Seu e-mail será utilizado para identificar e comunicar informações sobre a compra.</p>
@@ -93,8 +102,18 @@ function showOnly(id){for(const x of ["codePanel","checkout","recover","receipt"
 function changeBusy(value){busy=value;$("purchaseFields").disabled=value;$("retryDraft").disabled=value;$("checkPayment").disabled=value;$("codeSubmit").disabled=value;$("familyCode").disabled=value}
 function stopPoll(){if(poll!==null){clearInterval(poll);poll=null}}
 function startPoll(){stopPoll();poll=setInterval(()=>{if(!document.hidden&&!busy&&current&&!terminal.has(current.status))refreshStatus(false)},12000)}
+function buyerIncluded(){return $("buyerAttend").checked}
+function ticketLimit(){return Math.max(0,Math.min(10,available))}
+function ticketCount(){return guestRows.length+(buyerIncluded()?1:0)}
+function selectedGuests(){
+ const result=[];
+ if(buyerIncluded())result.push({name:$("buyerName").value.trim(),type:$("buyerType").value,self:true});
+ for(const g of guestRows)result.push({name:g.input.value.trim(),type:g.sel.value,self:false});
+ return result;
+}
+function invalidateAgreement(){$("agree").checked=false}
 function addRow(name="",type="full"){
- if(guestRows.length>=Math.min(10,available))return;
+ if(ticketCount()>=ticketLimit())return false;
  const row=document.createElement("div");row.className="guest";
  const top=document.createElement("div");top.className="guest-top";
  const number=document.createElement("strong");top.append(number);
@@ -107,23 +126,42 @@ function addRow(name="",type="full"){
  for(const [val,txt] of [["full","Inteira"],["half","Meia"]]){const opt=document.createElement("option");opt.value=val;opt.textContent=txt;sel.append(opt)}
  sel.value=type;right.append(tl,sel);row.append(left,right);$("guests").append(row);
  const item={row,number,remove,input,sel,lab,tl};guestRows.push(item);
- remove.addEventListener("click",()=>{if(guestRows.length<=1)return;guestRows=guestRows.filter(x=>x!==item);row.remove();updateSummary()});
- sel.addEventListener("change",updateSummary);updateSummary();
+ remove.addEventListener("click",()=>{guestRows=guestRows.filter(x=>x!==item);row.remove();invalidateAgreement();updateSummary()});
+ input.addEventListener("input",()=>{invalidateAgreement();updateSummary()});
+ sel.addEventListener("change",()=>{invalidateAgreement();updateSummary()});
+ invalidateAgreement();updateSummary();return true;
 }
 function updateSummary(){
- const full=guestRows.filter(g=>g.sel.value==="full").length,half=guestRows.length-full;
- guestRows.forEach((g,i)=>{g.number.textContent="Convidado "+(i+1);g.input.id="guest_"+(i+1);g.lab.htmlFor=g.input.id;g.sel.id="type_"+(i+1);g.tl.htmlFor=g.sel.id;g.remove.disabled=guestRows.length===1;g.remove.setAttribute("aria-label","Remover convidado "+(i+1))});
- $("countSummary").textContent=guestRows.length+" "+(guestRows.length===1?"ingresso":"ingressos");
+ const included=buyerIncluded(),tickets=selectedGuests(),count=tickets.length,limit=ticketLimit();
+ const full=tickets.filter(g=>g.type==="full").length,half=count-full;
+ $("buyerTicketFields").hidden=!included;$("buyerType").disabled=!included;
+ $("buyerTicketHint").textContent=included?"Seu ingresso já está incluído. Não precisa repetir seu nome abaixo.":"Você será apenas o comprador. Nenhum ingresso será emitido em seu nome, a menos que você o adicione abaixo.";
+ $("guestHeading").textContent=included?"Mais alguém vai assistir com você?":"Quem vai assistir?";
+ $("guestHelp").textContent=included?"Adicione somente as outras pessoas que vão assistir. Seu ingresso já está incluído acima.":"Adicione pelo menos uma pessoa que vai assistir à apresentação.";
+ $("guestEmpty").hidden=guestRows.length>0||!included;
+ guestRows.forEach((g,i)=>{g.number.textContent="Convidado "+(i+1);g.input.id="guest_"+(i+1);g.lab.htmlFor=g.input.id;g.sel.id="type_"+(i+1);g.tl.htmlFor=g.sel.id;g.remove.disabled=false;g.remove.setAttribute("aria-label","Remover convidado "+(i+1))});
+ const list=$("reviewGuests");list.replaceChildren();
+ for(const g of tickets){
+  const li=document.createElement("li"),name=document.createElement("span"),type=document.createElement("span");
+  name.textContent=(g.name||(g.self?"Seu nome":"Nome a preencher"))+(g.self?" (seu ingresso)":"");
+  if(g.self)name.className="self";
+  type.textContent=g.type==="half"?"Meia-entrada":"Inteira";
+  li.append(name,type);list.append(li);
+ }
+ $("countSummary").textContent=count+" "+(count===1?"ingresso":"ingressos");
  $("typeSummary").textContent=[full?full+" "+(full===1?"inteira":"inteiras"):"",half?half+" "+(half===1?"meia":"meias"):""].filter(Boolean).join(" · ");
- $("total").textContent=money(full*(event?.full_price_cents||5000)+half*(event?.half_price_cents||2500));
- $("addGuest").disabled=guestRows.length>=Math.min(10,available);
+ $("total").textContent=money(full*(event?.full_price_cents??5000)+half*(event?.half_price_cents??2500));
+ $("addGuest").disabled=count>=limit;
  $("remaining").textContent=available+" "+(available===1?"disponível":"disponíveis");
- $("buy").disabled=guestRows.length<1||guestRows.length>available||!event?.sales_open;
+ const hint=$("limitHint");
+ hint.textContent=count>limit?"Você selecionou "+count+" ingressos, mas só pode comprar "+limit+". Remova "+(count-limit===1?"um ingresso":(count-limit)+" ingressos")+" para continuar.":count===0?"Adicione pelo menos um ingresso para continuar.":count===limit?"Você atingiu o limite de ingressos deste pedido.":"";
+ hint.hidden=!hint.textContent;
+ $("buy").disabled=count<1||count>limit||!event?.sales_open;
 }
 function orderUrl(id,token){const url=new URL(location.href);url.hash=new URLSearchParams({pedido:id,chave:token}).toString();url.search=VALIDACAO?"?validacao=1":"";return url.href}
 function familyUrl(){const url=new URL(location.href);url.hash="";url.search=VALIDACAO?"?validacao=1":"";return url.href}
 function returnToCode(){stopPoll();history.replaceState(null,"",familyUrl());location.reload()}
-function captureDraft(){return {action:"purchase",invite,request_id:crypto.randomUUID(),buyer_name:$("buyerName").value.trim(),buyer_email:$("buyerEmail").value.trim(),full_guests:guestRows.filter(x=>x.sel.value==="full").map(x=>x.input.value.trim()),half_guests:guestRows.filter(x=>x.sel.value==="half").map(x=>x.input.value.trim())}}
+function captureDraft(){const guests=selectedGuests();return {action:"purchase",invite,request_id:crypto.randomUUID(),buyer_name:$("buyerName").value.trim(),buyer_email:$("buyerEmail").value.trim(),full_guests:guests.filter(x=>x.type==="full").map(x=>x.name),half_guests:guests.filter(x=>x.type==="half").map(x=>x.name)}}
 let ticketLoadedFor=null,ticketLoading=false,ticketCode="";
 async function loadTicket(){
  if(current?.status!=="paid"||ticketLoading||ticketLoadedFor===current.order_id)return;
@@ -194,7 +232,9 @@ async function sendDraft(draft){
  if(res.ok!==true){
   if(["invalid_link","sales_closed","quota_exceeded","invalid_input","invalid_guests"].includes(res.error)){
    delStore(draftKey(draft.invite));pendingDraft=null;
-   if(res.error==="quota_exceeded"&&Number.isInteger(res.available)){available=res.available;updateSummary()}
+   if(!event||invite!==draft.invite){await loadFamily(draft.invite);showNotice(publicError(res.error)+" Confira os dados antes de iniciar um novo pedido.","error");return}
+   if(res.error==="quota_exceeded"&&Number.isInteger(res.available))available=res.available;
+   invalidateAgreement();updateSummary();
    showOnly("checkout");showNotice(publicError(res.error),"error");return;
   }
   showOnly("recover");showNotice(publicError(res.error),"error");return;
@@ -225,15 +265,27 @@ async function loadFamily(code){
  $("familyName").textContent=res.family_label;
  $("priceFull").textContent=money(event.full_price_cents);$("priceHalf").textContent=money(event.half_price_cents);
  if(!event.sales_open||available<1){showOnly("checkout");$("purchaseForm").hidden=true;$("remaining").textContent=available+" disponíveis";showNotice(!event.sales_open?errors.sales_closed:"Não há ingressos disponíveis para esta família neste momento. Consulte a organização.");return}
- showOnly("checkout");$("purchaseForm").hidden=false;$("guests").replaceChildren();guestRows=[];addRow();showNotice("");
+ showOnly("checkout");$("purchaseForm").hidden=false;$("guests").replaceChildren();guestRows=[];$("buyerAttend").checked=true;$("buyerType").value="full";$("buyerType").options[0].textContent="Inteira · "+money(event.full_price_cents);$("buyerType").options[1].textContent="Meia-entrada · "+money(event.half_price_cents);invalidateAgreement();updateSummary();showNotice("");
  }catch{invite=null;showOnly("codePanel");showNotice("Não conseguimos carregar a bilheteria. Confira sua conexão e tente novamente.","error")}
 }
 async function copyText(txt,element){
  try{await navigator.clipboard.writeText(txt);showNotice("Copiado!","good")}
  catch{if(element){element.focus();element.select();showNotice("Selecione o texto e copie manualmente.","good")}else{window.prompt("Copie este link:",txt)}}
 }
-$("addGuest").addEventListener("click",()=>{addRow();guestRows[guestRows.length-1]?.input.focus()});
-$("purchaseForm").addEventListener("submit",e=>{e.preventDefault();if(busy)return;if(!$("purchaseForm").reportValidity())return;if(guestRows.some(g=>g.input.value.trim().length<2)||$("buyerName").value.trim().length<2){showNotice(errors.invalid_input,"error");return}if(guestRows.length>available){showNotice(errors.quota_exceeded,"error");return}if(!pendingDraft){if(!globalThis.crypto?.randomUUID){showNotice("Abra a bilheteria em um navegador atualizado, por HTTPS.","error");return}pendingDraft=captureDraft();putStore(draftKey(invite),JSON.stringify(pendingDraft))}sendDraft(pendingDraft)});
+$("buyerAttend").addEventListener("change",()=>{invalidateAgreement();if(!buyerIncluded()&&guestRows.length===0&&ticketLimit()>0){addRow();guestRows[0]?.input.focus()}else updateSummary()});
+$("buyerType").addEventListener("change",()=>{invalidateAgreement();updateSummary()});
+$("buyerName").addEventListener("input",()=>{invalidateAgreement();updateSummary()});
+$("buyerEmail").addEventListener("input",invalidateAgreement);
+$("addGuest").addEventListener("click",()=>{if(addRow())guestRows[guestRows.length-1]?.input.focus()});
+$("purchaseForm").addEventListener("submit",e=>{
+ e.preventDefault();if(busy)return;
+ if(!event?.sales_open){showNotice(errors.sales_closed,"error");return}
+ if(ticketCount()<1||ticketCount()>ticketLimit()){showNotice(ticketCount()<1?"Adicione pelo menos um ingresso.":errors.quota_exceeded,"error");return}
+ if(!$("purchaseForm").reportValidity())return;
+ if(selectedGuests().some(g=>g.name.length<2)||$("buyerName").value.trim().length<2){showNotice(errors.invalid_input,"error");return}
+ if(!pendingDraft){if(!globalThis.crypto?.randomUUID){showNotice("Abra a bilheteria em um navegador atualizado, por HTTPS.","error");return}pendingDraft=captureDraft();putStore(draftKey(invite),JSON.stringify(pendingDraft))}
+ sendDraft(pendingDraft);
+});
 $("retryDraft").addEventListener("click",()=>{if(pendingDraft)sendDraft(pendingDraft)});
 $("checkPayment").addEventListener("click",()=>refreshStatus(true));
 $("copyPix").addEventListener("click",()=>copyText($("pix").value,$("pix")));
