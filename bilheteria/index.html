@@ -64,6 +64,7 @@
 <footer class="footer"><strong>Teatro Musical – Nilton Machado</strong><br>Bilheteria oficial · Pagamento via Mercado Pago</footer>
 <script>
 "use strict";
+const VALIDACAO=new URLSearchParams(location.search).get("validacao")==="1";
 const API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-api-producao";
 const TICKET_API="https://feijoegkjleirfzbumnk.supabase.co/functions/v1/bilheteria-ingresso";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -71,6 +72,7 @@ const $=id=>document.getElementById(id);
 const money=cents=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(cents/100);
 const terminal=new Set(["paid","expired","canceled","failed","refunded","review"]);
 const errors={invalid_code:"Código inválido ou ainda não habilitado. Confira o código da sua família.",invalid_link:"Não foi possível identificar sua família. Confira o código com a organização.",sales_closed:"As vendas ainda não estão abertas ou foram encerradas.",quota_exceeded:"A quantidade solicitada ultrapassa o saldo disponível.",invalid_input:"Confira o nome, e-mail e dados de cada convidado.",invalid_guests:"Confira os nomes dos convidados.",request_conflict:"Este pedido já existe com dados diferentes. Não faça outro pagamento; entre em contato com a organização.",payment_unavailable_retry:"Não conseguimos concluir a comunicação com o Mercado Pago. Tente recuperar o mesmo pedido.",payment_review:"Seu pedido precisa de uma conferência. Não faça outro pagamento.",order_not_found:"Não encontramos este pedido. Confira o link de acompanhamento.",database_unavailable:"A bilheteria está temporariamente indisponível. Tente novamente."};
+if(VALIDACAO){document.title="Validação privada · Bilheteria";document.querySelector(".eyebrow").textContent="VALIDAÇÃO REAL · SEM VALIDADE PARA O EVENTO";document.querySelector(".test-strip").textContent="Teste privado com pagamento real via Pix. Não utilize os ingressos deste teste na apresentação.";document.querySelector("#codePanel .small").textContent="Use somente o código privado fornecido para a validação. Nenhuma vaga oficial será reservada."}
 let invite=null,event=null,available=0,guestRows=[],current=null,pendingDraft=null,busy=false,poll=null;
 function showNotice(text,kind=""){const el=$("notice");el.textContent=text;el.className="message"+(kind?" "+kind:"");el.hidden=!text}
 function getStore(k){try{return sessionStorage.getItem(k)}catch{return null}}
@@ -118,8 +120,8 @@ function updateSummary(){
  $("remaining").textContent=available+" "+(available===1?"disponível":"disponíveis");
  $("buy").disabled=guestRows.length<1||guestRows.length>available||!event?.sales_open;
 }
-function orderUrl(id,token){const url=new URL(location.href);url.hash=new URLSearchParams({pedido:id,chave:token}).toString();url.search="";return url.href}
-function familyUrl(){const url=new URL(location.href);url.hash="";url.search="";return url.href}
+function orderUrl(id,token){const url=new URL(location.href);url.hash=new URLSearchParams({pedido:id,chave:token}).toString();url.search=VALIDACAO?"?validacao=1":"";return url.href}
+function familyUrl(){const url=new URL(location.href);url.hash="";url.search=VALIDACAO?"?validacao=1":"";return url.href}
 function returnToCode(){stopPoll();history.replaceState(null,"",familyUrl());location.reload()}
 function captureDraft(){return {action:"purchase",invite,request_id:crypto.randomUUID(),buyer_name:$("buyerName").value.trim(),buyer_email:$("buyerEmail").value.trim(),full_guests:guestRows.filter(x=>x.sel.value==="full").map(x=>x.input.value.trim()),half_guests:guestRows.filter(x=>x.sel.value==="half").map(x=>x.input.value.trim())}}
 let ticketLoadedFor=null,ticketLoading=false,ticketCode="";
@@ -135,7 +137,9 @@ async function loadTicket(){
  $("ticketQR").src=t.qr;$("ticketQR").hidden=false;ticketCode=t.ticket_code;$("ticketCode").textContent=t.ticket_code;
  $("ticketGuests").replaceChildren();
  for(const [list,label] of [[t.full_guests,"Inteira"],[t.half_guests,"Meia-entrada"]])for(const name of list){const li=document.createElement("li");li.textContent=name+" — "+label;$("ticketGuests").append(li)}
- $("ticketMessage").textContent="Pagamento confirmado. Apresente o QR Code ou informe os nomes na portaria.";
+ const qa=String(t.event?.title||"").startsWith("VALIDAÇÃO REAL");
+ if(qa){document.querySelector(".eyebrow").textContent="VALIDAÇÃO REAL · SEM VALIDADE PARA O EVENTO";document.querySelector(".test-strip").textContent="Ingresso de teste, sem validade na apresentação.";}
+ $("ticketMessage").textContent=qa?"Pagamento real de teste confirmado. Este QR é exclusivo da validação privada.":"Pagamento confirmado. Apresente o QR Code ou informe os nomes na portaria.";
  $("copyTicketCode").hidden=$("printTicket").hidden=false;ticketLoadedFor=id;
  }catch{if(current?.order_id===id&&current?.status==="paid"){$("ticketMessage").textContent="Não foi possível carregar o QR agora. Seu pagamento continua confirmado e os nomes estão na lista nominal.";$("retryTicket").hidden=false}}
  finally{clearTimeout(timer);ticketLoading=false}
@@ -145,7 +149,7 @@ $("copyTicketCode").addEventListener("click",()=>{if(ticketCode)copyText(ticketC
 $("printTicket").addEventListener("click",()=>{if(current?.status==="paid"&&ticketLoadedFor===current.order_id)window.print()});
 function renderReceipt(data){
  const prevStatus=current?.status;
- current={...current,...data};
+ current={...current,...data,pix_code:data.pix_code??null,pix_image_base64:data.pix_image_base64??null};
  showOnly("receipt");showNotice("");
  const s=current.status, title=$("receiptTitle"), status=$("paymentStatus");
  title.textContent=s==="paid"?"Compra confirmada":"Seu pedido";
@@ -215,9 +219,9 @@ async function loadFamily(code){
  try{
  const res=await api({action:"family",invite:code});
  if(!res.ok){invite=null;showOnly("codePanel");showNotice(publicError(res.error),"error");return}
- if(res.mode!=="production"||res.event?.slug!=="historias-de-heroi-3-2026"){invite=null;showOnly("codePanel");showNotice("Código não pertence a esta apresentação.","error");return}
+ if(res.mode!=="production"||res.event?.slug!==(VALIDACAO?"bilheteria-validacao-integral-2026":"historias-de-heroi-3-2026")){invite=null;showOnly("codePanel");showNotice("Código não pertence a esta apresentação.","error");return}
  event=res.event;available=res.available;
- $("quotaText").textContent=event.release_surplus?"Ingressos restantes compartilhados entre as famílias. Até 10 por pedido.":"Limite inicial de 10 ingressos por família.";
+ $("quotaText").textContent=VALIDACAO?"Cota exclusiva de validação: "+res.quota+" ingressos.":event.release_surplus?"Ingressos restantes compartilhados entre as famílias. Até 10 por pedido.":"Limite inicial de 10 ingressos por família.";
  $("familyName").textContent=res.family_label;
  $("priceFull").textContent=money(event.full_price_cents);$("priceHalf").textContent=money(event.half_price_cents);
  if(!event.sales_open||available<1){showOnly("checkout");$("purchaseForm").hidden=true;$("remaining").textContent=available+" disponíveis";showNotice(!event.sales_open?errors.sales_closed:"Não há ingressos disponíveis para esta família neste momento. Consulte a organização.");return}
