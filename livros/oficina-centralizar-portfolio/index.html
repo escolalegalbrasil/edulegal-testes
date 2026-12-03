@@ -38,7 +38,7 @@ ol{padding-left:24px}li{margin:7px 0}.choices,.controls,.pager{display:flex;gap:
 .skip{position:absolute;top:-90px;left:10px;background:#f4d78c;color:#232428;padding:10px;z-index:10}.skip:focus{top:6px}
 @media(max-width:760px){.shell{display:block}aside{border:0;border-bottom:1px solid var(--border);padding:12px}.navs{display:flex;overflow-x:auto;gap:5px}.nav{width:auto;white-space:nowrap;flex-shrink:0}aside>.meta{display:none}.progress{margin:8px}main{padding:20px 16px}.panel{padding:15px}.top .meta{display:none}}
 @media print{aside,header.top,.pager,.footer button,.controls,.choices{display:none}.shell{display:block}main{max-width:none}.chapter[hidden]{display:block!important}.chapter{break-before:page}.chapter:first-child{break-before:auto}}
-</style></head>
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.comparison>div{min-width:0}.comparison pre{margin:4px 0}.comparison h3{font-size:13px;color:var(--muted)}.invalid{color:var(--bad);font-weight:650}.live-code{white-space:pre-wrap;overflow-wrap:anywhere}.live-code code{overflow-wrap:anywhere}.term-list dt{font-weight:650;margin:10px 0 2px}.term-list dd{margin:0 0 8px}.preview-frame{border:1px solid #858585;border-radius:6px;padding:8px}.test-note,.sim-status{font-size:14px;color:var(--muted);margin:8px 0 15px}.copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.copy-row span{font-size:13px;color:var(--muted)}.demo-card{min-width:0}@media(max-width:570px){.comparison{grid-template-columns:1fr}}</style></head>
 <body data-theme="dark">
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="top"><div class="brand">edu<span>Legal.</span></div><div class="meta">ESCOLA LEGAL · HTML &amp; CSS · PORTFÓLIO</div><button id="theme" type="button">☀ Tema claro</button></header>
@@ -51,10 +51,10 @@ ol{padding-left:24px}li{margin:7px 0}.choices,.controls,.pager{display:flex;gap:
 </nav><div class="progress"><label id="progressText" for="progress">0 de 3 missões concluídas</label><progress id="progress" max="3" value="0"></progress></div><p class="muted">Experimente, observe e faça uma alteração de cada vez.</p></aside>
 <main id="main" tabindex="-1">
 <section class="chapter" data-chapter="0">
-<p class="eyebrow">OFICINA · 15–25 MINUTOS (NO SEU RITMO)</p><h1>Centralizando meu portfólio</h1><div class="line"></div>
+<p class="eyebrow">OFICINA · NO SEU RITMO</p><h1>Centralizando meu portfólio</h1><div class="line"></div>
 <p class="lead">Você já tem cards de projetos. Agora vai organizar sua página para que o título e os cards fiquem centralizados, sem perder o estilo que você criou.</p>
 <div class="panel"><h2>Como queremos que fique?</h2><div class="preview"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" style="margin:0 auto;justify-content:center;outline:none"><div class="demo-card"><strong>Projeto 1</strong>Meu jogo</div><div class="demo-card"><strong>Projeto 2</strong>Meu site</div><div class="demo-card"><strong>Projeto 3</strong>Minha ideia</div><div class="demo-card"><strong>Projeto 4</strong>Minha criação</div></div></div><p class="muted">Miniatura ilustrativa. As cores, os textos e a quantidade de cards do seu portfólio podem ser diferentes.</p></div>
-<div class="panel"><h2>O que você vai aprender</h2><p>Revisar as chaves do CSS, centralizar texto, centralizar um contêiner e distribuir seus cards com Flexbox.</p><div class="info">Você vai trabalhar no CSS do seu portfólio, não no HTML nem no JavaScript. Se estiver no CodePen, use o painel CSS. Se estiver usando arquivos, abra o arquivo de estilos que seu HTML já utiliza.</div><p>Antes de começar, guarde uma cópia do seu CSS atual para poder recuperar seu trabalho se precisar.</p></div>
+<div class="panel"><h2>O que você vai aprender</h2><p>Revisar as chaves do CSS, centralizar texto, centralizar um contêiner e distribuir seus cards com Flexbox.</p><div class="info">Você vai trabalhar no CSS do seu portfólio, não no HTML nem no JavaScript. Se estiver no CodePen, use o painel CSS. Se estiver usando arquivos, abra o arquivo de estilos que seu HTML já utiliza.</div><p>Antes de começar, selecione e copie seu CSS atual para um arquivo de texto separado. Assim você pode recuperar seu trabalho. Faça uma alteração de cada vez: no CodePen, observe o painel de resultado; com arquivos locais, salve o CSS e recarregue a página.</p></div>
 </section>
 <section class="chapter" data-chapter="1" hidden>
 <p class="eyebrow">MISSÃO 1 · REVISAR</p><h1>Preparando meu CSS</h1><div class="line"></div>
@@ -62,19 +62,39 @@ ol{padding-left:24px}li{margin:7px 0}.choices,.controls,.pager{display:flex;gap:
   background: black;
   color: white;
 }</code></pre><p>No seu CSS, a regra do <code>body</code> precisa terminar antes de começar a regra <code>.card-projeto</code>. Também escrevemos <code>16px</code> sem espaço entre o número e a unidade.</p></div>
-<div class="panel"><div class="stage">EXPERIMENTE · NO SEU PORTFÓLIO</div><h2>Revise o começo e o final do código</h2><ol><li>Localize a regra <code>body</code>. Corrija o padding e feche a chave antes de <code>.card-projeto</code>.</li><li>Se todo o CSS estiver repetido, deixe apenas uma cópia das regras repetidas. Preserve outras regras diferentes que você tenha criado.</li><li>Na regra dos cards, escreva <code>border: 7px solid #707070;</code>, com os espaços entre os valores.</li><li>Se existir no final do código a linha solta mostrada abaixo, apague somente essa linha inválida.</li></ol>
-<pre><code>. max-width: 520px; margin: 24px auto; }</code></pre>
-<details><summary>Pista 1 · Onde termina o body?</summary><p>Encontre a linha <code>padding: 16 px;</code>. Corrija para <code>padding: 16px;</code> e coloque a chave de fechamento na próxima linha.</p></details>
-<details><summary>Pista 2 · Compare o trecho corrigido</summary><pre><code>body {
+<div class="panel"><div class="stage">EXPERIMENTE · NO SEU PORTFÓLIO</div><h2>Revise o começo e o final do código</h2>
+<h3>1. Confira se o código está repetido</h3><p>O código enviado como referência apareceu duas vezes. Procure a segunda ocorrência de <code>body {</code> no seu editor. Se ela iniciar uma cópia idêntica de todas as regras, mantenha apenas a primeira. Veja os limites:</p>
+<pre><code>Primeira cópia:
+  body { ... }
+  .card-projeto { ... }
+  #lista-projetos { ... }
+  h1 { ... }
+  .card-projeto:hover { ... }
+  .card-projeto:focus-visible { ... }
+  . max-width: 520px; margin: 24px auto; }
+
+<span class="invalid">Segunda cópia idêntica:
+  começa no segundo body {
+  e termina na segunda linha solta
+  . max-width: 520px; margin: 24px auto; }</span></code></pre>
+<p class="muted">Este é um mapa das regras, não é código para colar. Se as regras forem diferentes ou se não houver repetição, não apague nada nesta etapa. Preserve os estilos novos que você criou.</p>
+<h3>2. Corrija a regra body</h3><p>Localize <code>padding: 16 px;</code>. Troque por <code>16px</code> e feche a regra com <code>}</code> antes de começar <code>.card-projeto</code>.</p>
+<div class="comparison"><div><h3>Como estava (trecho)</h3><pre><code>body {
+  background: black;
+  font-family: Comic Sans MS, Comic Sans, cursive;
+  color: white;
+  <span class="invalid">padding: 16 px;</span>
+</code></pre></div><div><h3>Como fica (regra completa)</h3><pre><code>body {
   background: black;
   font-family: "Comic Sans MS", "Comic Sans", cursive;
   color: white;
-  padding: 16px;
-}
-
-.card-projeto {
-  /* As propriedades dos cards ficam aqui. */
-}</code></pre><p>O comentário mostra a posição da regra. Mantenha todas as propriedades dos seus cards; não substitua a regra real pelo exemplo vazio.</p></details>
+  <span class="new">padding: 16px;
+}</span></code></pre></div></div>
+<p>Altere somente a regra <code>body</code>. Preserve a regra <code>.card-projeto</code> com todas as suas propriedades. As aspas nos nomes de fontes ajudam na leitura; os nomes originais também eram válidos.</p>
+<h3>3. Retire a linha solta, se existir</h3><pre><code>. max-width: 520px; margin: 24px auto; }</code></pre><p>Essa linha não tem um seletor e uma abertura de chaves válidos. Se ela estiver solta no final do CSS, apague somente essa linha. Não apague outras regras válidas que usem essas propriedades.</p>
+<h3>4. Organize a leitura da borda</h3><p>Na regra <code>.card-projeto</code>, você pode escrever <code>border: 7px solid #707070;</code>. O espaço antes da cor facilita a leitura, embora <code>solid#707070</code> também seja aceito nesse caso.</p>
+<div class="info">Confira o resultado. Se algo mudou inesperadamente, use Ctrl+Z para desfazer a última edição e compare seu CSS com o apoio extra abaixo. Não precisa refazer o projeto inteiro.</div>
+<details><summary>Pista · Por que usamos 16px?</summary><p><code>px</code> é a unidade de pixels do CSS. O número e a unidade ficam juntos. O padding é o espaço interno do elemento.</p></details>
 <details><summary>Apoio extra · Ver o CSS corrigido desta oficina</summary><p>Esta é a versão do CSS que estamos revisando, ainda sem as três propriedades novas de centralização. Compare com o seu código; não apague estilos de outras partes do seu projeto.</p><pre><code>body {
   background: black;
   font-family: "Comic Sans MS", "Comic Sans", cursive;
@@ -114,22 +134,37 @@ h1 {
 .card-projeto:focus-visible {
   background: #fff4cc;
 }</code></pre></details></div>
-<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>O fundo continua preto e os cards continuam brancos? O CSS tem uma regra <code>body</code> fechada corretamente?</p><div class="quiz" data-quiz><h3>Qual valor de padding está correto?</h3><div class="choices"><button type="button" data-answer="no" data-feedback="O espaço separa o número da unidade. Tente a outra opção.">16 px</button><button type="button" data-answer="yes" data-feedback="Isso! O número e a unidade ficam juntos.">16px</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="1">Revisei o CSS e confirmei que o portfólio continua funcionando.</label></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>Confira se o fundo está preto e os cards estão brancos. É possível que a aparência dos cards mude ao corrigir o CSS: regras que antes estavam dentro do <code>body</code> por engano podem voltar a funcionar. Confira se cada seletor agora tem suas próprias chaves.</p><div class="quiz" data-quiz><h3>Qual valor de padding está correto?</h3><div class="choices"><button type="button" data-answer="no" data-feedback="O espaço separa o número da unidade. Tente a outra opção.">16 px</button><button type="button" data-answer="yes" data-feedback="Isso! O número e a unidade ficam juntos.">16px</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="1">Revisei o CSS e confirmei que o portfólio continua funcionando.</label></div>
 </section>
 <section class="chapter" data-chapter="2" hidden>
 <p class="eyebrow">MISSÃO 2 · TÍTULO</p><h1>Colocando o título no centro</h1><div class="line"></div>
-<div class="panel"><div class="stage">ENTENDA</div><h2>Alinhamento do texto</h2><p><code>text-align: center;</code> centraliza o texto dentro do elemento. Como o seu título é um <code>h1</code>, vamos adicionar essa propriedade à regra que já existe.</p></div>
-<div class="panel"><div class="stage">EXPERIMENTE</div><h2>Teste antes de modificar seu projeto</h2><div class="controls"><label><input id="titleCenter" type="checkbox">text-align: center</label></div><div class="preview"><div id="titleDemo" class="demo-title">Meus projetos</div></div><p class="muted">Marque e desmarque a opção. O texto muda de posição sem mudar de tamanho.</p><h3>Agora, no CSS do seu portfólio</h3><ol><li>Encontre a regra <code>h1</code>.</li><li>Antes da chave de fechamento, acrescente a linha destacada.</li></ol><pre><code>h1 {
+<div class="panel"><div class="stage">ENTENDA</div><h2>Alinhamento do texto</h2><p><code>text-align: center;</code> centraliza o texto dentro do elemento, sem centralizar a caixa do elemento. Vamos usar a regra <code>h1</code> que já existe. Se o título estiver dentro de uma caixa estreita ou deslocada, o texto ficará no centro dessa caixa, não necessariamente da página inteira.</p></div>
+<div class="panel"><div class="stage">EXPERIMENTE</div><h2>Teste antes de modificar seu projeto</h2><div class="controls"><label><input id="titleCenter" type="checkbox">text-align: center</label></div><div class="preview"><div id="titleDemo" class="demo-title">Meus projetos</div></div><p class="muted">Marque e desmarque a opção. Observe o texto e o código:</p><pre class="live-code"><code id="titleCode">h1 {
+  text-align: left;
+}</code></pre><p class="muted">O simulador mostra apenas a propriedade que está sendo testada. Preserve as outras propriedades do seu CSS.</p><h3>Agora, no CSS do seu portfólio</h3><ol><li>Encontre a regra <code>h1</code>.</li><li>Antes da chave de fechamento, acrescente a linha destacada.</li></ol><pre><code>h1 {
   font-family: "Comic Sans MS", "Comic Sans", cursive;
   color: #E0E0E0;
   <span class="new">text-align: center;</span>
-}</code></pre><details><summary>Pista 1 · Preciso criar outro h1?</summary><p>Não. Acrescente a propriedade à regra <code>h1</code> que já existe no CSS.</p></details><details><summary>Pista 2 · O título não mudou?</summary><p>Veja se o título realmente é um elemento &lt;h1&gt; no HTML, se a propriedade está dentro das chaves e se o CSS que você está editando está ligado à página.</p></details></div>
+}</code></pre><p class="test-note">Salve ou observe o painel de resultado antes de continuar. O título deve ir para o centro. Se já estava centralizado, talvez nada mude visualmente.</p><details><summary>Pista 1 · Preciso criar outro h1?</summary><p>Não. Acrescente a propriedade à regra <code>h1</code> que já existe no CSS.</p></details><details><summary>Pista 2 · O título não mudou?</summary><p>Veja se o título realmente é um elemento &lt;h1&gt; no HTML, se a propriedade está dentro das chaves e se o CSS que você está editando está ligado à página.</p></details></div>
 <div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>Seu título ficou centralizado? Os cards ainda podem estar à esquerda. Vamos cuidar deles na próxima missão.</p><div class="quiz" data-quiz><h3>Qual propriedade você usou para centralizar o texto?</h3><div class="choices"><button type="button" data-answer="yes" data-feedback="Certo! text-align alinha o conteúdo de texto.">text-align</button><button type="button" data-answer="no" data-feedback="gap controla o espaço entre itens em um layout flex ou grid.">gap</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="2">Meu título ficou centralizado no meu portfólio.</label></div>
 </section>
 <section class="chapter" data-chapter="3" hidden>
 <p class="eyebrow">MISSÃO 3 · CARDS</p><h1>Centralizando meus cards</h1><div class="line"></div>
-<div class="panel"><div class="stage">ENTENDA</div><h2>O contêiner e os itens são coisas diferentes</h2><p>O <code>#lista-projetos</code> é o contêiner que reúne os cards. Cada <code>.card-projeto</code> é um item. Como você já usa <code>display: flex;</code>, pode organizar os itens com <code>justify-content</code>.</p><p><code>margin: 0 auto;</code> centraliza horizontalmente o contêiner, quando ele é mais estreito que o espaço disponível. Já <code>justify-content: center;</code> centraliza os cards dentro de cada linha do contêiner.</p></div>
-<div class="panel"><div class="stage">EXPERIMENTE</div><h2>Laboratório: o que cada propriedade faz?</h2><div class="controls"><label><input id="marginCenter" type="checkbox">margin: 0 auto</label><label><input id="flexCenter" type="checkbox">justify-content: center</label><label><input id="smallScreen" type="checkbox">Tela estreita</label></div><div class="preview" id="cardsPreview"><div class="preview-frame" id="previewFrame"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" id="demoList"><div class="demo-card"><strong>Projeto 1</strong>Jogo</div><div class="demo-card"><strong>Projeto 2</strong>Site</div><div class="demo-card"><strong>Projeto 3</strong>Arte</div><div class="demo-card"><strong>Projeto 4</strong>Ideia</div><div class="demo-card"><strong>Projeto 5</strong>Criação</div></div></div></div><p class="muted">O tracejado amarelo mostra os limites do contêiner. Os tamanhos foram reduzidos para esta demonstração. Em uma tela que já é mais estreita que o limite do contêiner, a margem automática pode não produzir mudança visível.</p><ol><li>Marque somente <strong>margin</strong>: veja o contêiner mudar de posição quando há espaço.</li><li>Desmarque margin e marque somente <strong>justify-content</strong>: veja os cards se organizarem dentro do contêiner.</li><li>Marque as duas opções. Teste também a tela estreita.</li></ol><h3>Agora, no CSS do seu portfólio</h3><p>Encontre <code>#lista-projetos</code> e acrescente as duas linhas destacadas dentro das chaves. Não coloque essas propriedades em <code>.card-projeto</code>.</p><pre><code>#lista-projetos {
+<div class="panel"><div class="stage">ENTENDA</div><h2>O contêiner e os itens são coisas diferentes</h2>
+<p>Imagine uma bandeja com cartões: a bandeja é o contêiner <code>#lista-projetos</code> e cada cartão é um item <code>.card-projeto</code>. Podemos centralizar a bandeja e, separadamente, os cartões dentro dela.</p>
+<h3>Propriedades que você já usa</h3><dl class="term-list">
+<dt><code>display: flex;</code></dt><dd>Ativa o Flexbox: organiza os filhos diretos do contêiner. Por padrão, eles ficam lado a lado.</dd>
+<dt><code>flex-wrap: wrap;</code></dt><dd>Permite que os cards passem para outra linha quando não cabem juntos.</dd>
+<dt><code>max-width: 900px;</code></dt><dd>Limita a largura do contêiner a 900 pixels. Ele pode ficar menor quando não houver espaço suficiente.</dd>
+<dt><code>gap: 20px;</code></dt><dd>Cria um espaço de 20 pixels entre os cards e entre as linhas.</dd></dl>
+<h3>Duas propriedades novas</h3><p><code>margin: 0 auto;</code> centraliza a bandeja: <code>0</code> define as margens de cima e de baixo como zero; <code>auto</code> deixa o navegador dividir o espaço horizontal livre entre esquerda e direita. Funciona quando o contêiner é mais estreito que o espaço disponível.</p>
+<p><code>justify-content: center;</code> centraliza os cards dentro de cada linha da bandeja, pois o Flexbox do seu projeto usa a direção horizontal padrão.</p></div>
+<div class="panel"><div class="stage">EXPERIMENTE</div><h2>Laboratório: o que cada propriedade faz?</h2><div class="controls"><label><input id="marginCenter" type="checkbox">margin: 0 auto</label><label><input id="flexCenter" type="checkbox">justify-content: center</label><label><input id="smallScreen" type="checkbox">Tela estreita</label></div><div class="preview" id="cardsPreview"><div class="preview-frame" id="previewFrame"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" id="demoList"><div class="demo-card"><strong>Projeto 1</strong>Jogo</div><div class="demo-card"><strong>Projeto 2</strong>Site</div><div class="demo-card"><strong>Projeto 3</strong>Arte</div><div class="demo-card"><strong>Projeto 4</strong>Ideia</div><div class="demo-card"><strong>Projeto 5</strong>Criação</div></div></div></div><p class="muted">A linha cinza representa a área disponível; o tracejado amarelo mostra os limites do contêiner. Em uma tela que já é estreita, a margem automática pode não produzir mudança visível.</p><pre class="live-code"><code id="cardsCode">#lista-projetos {
+  max-width: 350px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}</code></pre><p class="muted">Código do simulador: os tamanhos são reduzidos. No seu portfólio, mantenha 900px e gap de 20px.</p><p id="simStatus" class="sim-status" role="status"></p><ol><li>Marque somente <strong>margin</strong>: veja o contêiner mudar de posição quando há espaço.</li><li>Desmarque margin e marque somente <strong>justify-content</strong>: veja os cards se organizarem dentro do contêiner.</li><li>Marque as duas opções. Teste também a tela estreita.</li></ol><h3>Agora, no CSS do seu portfólio</h3><p>Encontre <code>#lista-projetos</code>. Acrescente primeiro <code>margin: 0 auto;</code> dentro das chaves e observe o resultado: em uma janela larga, o contêiner pode se deslocar para o centro. Depois acrescente <code>justify-content: center;</code> e observe novamente: agora os cards devem ficar no centro de cada linha. Não coloque essas propriedades em <code>.card-projeto</code>.</p><pre><code>#lista-projetos {
   max-width: 900px;
   display: flex;
   flex-wrap: wrap;
@@ -140,13 +175,61 @@ h1 {
 &lt;main id="lista-projetos"&gt;
   &lt;article class="card-projeto"&gt;Projeto 1&lt;/article&gt;
   &lt;article class="card-projeto"&gt;Projeto 2&lt;/article&gt;
-&lt;/main&gt;</code></pre><p>Não substitua o seu HTML por este exemplo. Se seus cards são criados pelo JavaScript, eles também precisam ficar dentro do contêiner.</p></details><details><summary>Apoio extra · Algo não centralizou?</summary><p>Confirme se os cards aparecem dentro do elemento com ID lista-projetos, se a regra tem display: flex e se as duas propriedades novas estão dentro das chaves. Procure regras repetidas que possam sobrescrever essas propriedades. Se a tela for estreita, aumente a largura da prévia para observar melhor a margem automática.</p></details></div>
-<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>Reduza e aumente a largura da janela ou do painel de resultado do CodePen. Quando não houver espaço para mais um card, ele deve passar à próxima linha, graças ao <code>flex-wrap: wrap;</code>. A última linha também fica centralizada.</p><div class="quiz" data-quiz><h3>Qual propriedade centraliza os cards dentro de cada linha?</h3><div class="choices"><button type="button" data-answer="no" data-feedback="Essa regra centraliza o contêiner quando há espaço sobrando.">margin: 0 auto;</button><button type="button" data-answer="yes" data-feedback="Exatamente! Com flex na direção padrão, justify-content distribui os itens na horizontal.">justify-content: center;</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="3">Meu título e meus cards estão centralizados, e testei uma janela mais estreita.</label><div class="info" id="finishMessage" hidden>Você concluiu as três missões! Agora pode continuar seu portfólio ou explorar o desafio opcional.</div></div>
+&lt;/main&gt;</code></pre><p>Não substitua o seu HTML por este exemplo. Se seus cards são criados pelo JavaScript, eles também precisam ficar dentro do contêiner.</p></details>
+<details><summary>Fiz as alterações, mas não funcionou. E agora?</summary><ol><li>Confirme se está editando o CSS correto. No CodePen, veja o painel CSS; com arquivos locais, salve e recarregue a página.</li><li>Confira se o título é um h1 e se o contêiner tem o ID <code>lista-projetos</code>, escrito exatamente assim no HTML, sem o #.</li><li>Veja se os cards são filhos diretos de <code>#lista-projetos</code> e se a regra tem <code>display: flex;</code>.</li><li>Confira as chaves e os pontos e vírgulas. Procure regras repetidas ou outras regras que possam sobrescrever os valores.</li><li>Aumente a largura da prévia para observar o efeito de <code>margin: 0 auto;</code>. Mesmo quando funciona, ela pode não causar mudança em telas estreitas.</li><li>Se ainda não funcionar, mostre ao professor seu HTML e CSS atuais. Não apague o projeto para tentar novamente.</li></ol></details></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>Reduza e aumente a largura da janela ou do painel de resultado do CodePen. Quando não houver espaço para mais um card, ele deve passar à próxima linha, graças ao <code>flex-wrap: wrap;</code>. A última linha também fica centralizada.</p><div class="quiz" data-quiz><h3>Qual propriedade centraliza os cards dentro de cada linha?</h3><div class="choices"><button type="button" data-answer="no" data-feedback="Essa regra centraliza o contêiner quando há espaço sobrando.">margin: 0 auto;</button><button type="button" data-answer="yes" data-feedback="Exatamente! Com flex na direção padrão, justify-content distribui os itens na horizontal.">justify-content: center;</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="3">Meu título e meus cards estão centralizados, e testei uma janela mais estreita.</label><div class="info" id="finishMessage" hidden>Você concluiu as três missões! Agora pode continuar seu portfólio ou explorar o desafio opcional.</div><details><summary>Conferência opcional · CSS completo das três missões</summary><p>Compare com o código que você construiu. Este exemplo reúne as regras do CSS enviado para a oficina, sem as escolhas opcionais do desafio. Preserve qualquer outra regra que você tenha criado.</p><pre><code id="finalCss">body {
+  background: black;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  color: white;
+  padding: 16px;
+}
+
+.card-projeto {
+  display: block;
+  background: white;
+  color: black;
+  padding: 16px;
+  margin-bottom: 0px;
+  width: 250px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 7px solid #707070;
+}
+
+#lista-projetos {
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  color: #E0E0E0;
+  text-align: center;
+}
+
+.card-projeto:hover {
+  background: #E0E0E0;
+}
+
+.card-projeto:focus-visible {
+  background: #fff4cc;
+}</code></pre><div class="copy-row"><button type="button" id="copyFinal">Copiar CSS de referência</button><span id="copyStatus" role="status"></span></div><p class="muted">Use o exemplo como referência, não como substituição automática de todo o CSS de um portfólio que já evoluiu.</p></details></div>
 </section>
 <section class="chapter" data-chapter="4" hidden>
 <p class="eyebrow">EXPANSÃO · OPCIONAL</p><h1>Deixando meu portfólio com a minha cara</h1><div class="line"></div>
-<div class="panel"><div class="stage">ENTENDA E EXPERIMENTE</div><h2>O espaço entre os cards</h2><p>Você já usa <code>gap: 20px;</code>. Essa propriedade controla a distância entre os cards, tanto na horizontal quanto entre as linhas. Experimente mudar o valor, observe e escolha o que combina com o seu projeto.</p><div class="controls"><label for="gapSlider">Espaço na miniatura: <strong id="gapLabel">8px</strong></label><input id="gapSlider" type="range" min="0" max="24" value="8" step="2"></div><div class="preview"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" id="gapList" style="margin:0 auto;justify-content:center;outline:none"><div class="demo-card"><strong>Projeto 1</strong>Jogo</div><div class="demo-card"><strong>Projeto 2</strong>Site</div><div class="demo-card"><strong>Projeto 3</strong>Arte</div><div class="demo-card"><strong>Projeto 4</strong>Ideia</div></div></div><p class="muted">Os valores do laboratório são menores porque ele é uma miniatura.</p><p>Teste, por exemplo, <code>gap: 12px;</code>, depois <code>gap: 28px;</code> na regra <code>#lista-projetos</code>. Use apenas um valor por vez.</p><h3>Quer centralizar o texto dentro dos cards também?</h3><p>Se gostar desse efeito, acrescente <code>text-align: center;</code> à regra <code>.card-projeto</code>. Isso centraliza o texto dentro dos cards; não altera a posição dos próprios cards.</p><p>Se preferir textos alinhados à esquerda, mantenha como está. Não existe uma única aparência correta.</p></div>
-<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><h2>Teste seu resultado</h2><p>Observe uma tela larga e uma tela estreita. O <code>max-width: 100%;</code> que você já tem nos cards permite que eles encolham quando o espaço do contêiner é menor que 250px. Com <code>box-sizing: border-box;</code>, a largura inclui a borda e o padding. Se algum conteúdo muito longo ultrapassar o card, revise o texto.</p><label for="reflection">Que mudança você mais gostou? Por quê? <span class="muted">(opcional)</span></label><textarea id="reflection" rows="3" placeholder="Escreva aqui, se quiser."></textarea><label class="check"><input type="checkbox" data-done="4">Experimentei um novo espaçamento ou alinhamento e escolhi meu estilo.</label></div>
+<div class="panel"><div class="stage">ENTENDA E EXPERIMENTE</div><h2>O espaço entre os cards</h2><p>Você já usa <code>gap: 20px;</code>. Essa propriedade controla a distância entre os cards, tanto na horizontal quanto entre as linhas. Experimente mudar o valor, observe e escolha o que combina com o seu projeto.</p><div class="controls"><label for="gapSlider">Espaço na miniatura: <strong id="gapLabel">8px</strong></label><input id="gapSlider" type="range" min="0" max="24" value="8" step="2"><label><input id="cardTextCenter" type="checkbox">Centralizar texto dos cards</label></div><div class="preview"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" id="gapList" style="margin:0 auto;justify-content:center;outline:none"><div class="demo-card"><strong>Projeto 1</strong>Jogo</div><div class="demo-card"><strong>Projeto 2</strong>Site</div><div class="demo-card"><strong>Projeto 3</strong>Arte</div><div class="demo-card"><strong>Projeto 4</strong>Ideia</div></div></div><p class="muted">Os valores do laboratório são menores porque ele é uma miniatura.</p><pre class="live-code"><code id="gapCode">#lista-projetos {
+  gap: 8px;
+}
+
+.card-projeto {
+  text-align: left;
+}</code></pre><p class="muted">O código mostra apenas as propriedades testadas no laboratório.</p><p>Teste, por exemplo, <code>gap: 12px;</code>, depois <code>gap: 28px;</code> na regra <code>#lista-projetos</code>. Use apenas um valor por vez.</p><h3>Quer centralizar o texto dentro dos cards também?</h3><p>Se gostar desse efeito, acrescente <code>text-align: center;</code> à regra <code>.card-projeto</code>. Isso centraliza o texto dentro dos cards; não altera a posição dos próprios cards.</p><p>Se preferir textos alinhados à esquerda, mantenha como está. Não existe uma única aparência correta.</p></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><h2>Teste seu resultado</h2><p>Observe uma tela larga e uma tela estreita. O <code>max-width: 100%;</code> que você já tem nos cards limita sua largura ao espaço disponível no contêiner. Em telas muito estreitas, o conteúdo ou a borda ainda podem precisar de ajustes. Com <code>box-sizing: border-box;</code>, a largura inclui a borda e o padding. Se algum conteúdo muito longo ultrapassar o card, revise o texto.</p><label for="reflection">Que mudança você mais gostou? Por quê? <span class="muted">(opcional)</span></label><textarea id="reflection" rows="3" placeholder="Escreva aqui, se quiser."></textarea><label class="check"><input type="checkbox" data-done="4">Experimentei um novo espaçamento ou alinhamento e escolhi meu estilo.</label></div>
 </section>
 <div class="pager"><button id="prev" type="button">← Voltar</button><button class="primary" id="next" type="button">Começar oficina →</button></div>
 <div class="footer">EduLegal · Escola Legal · Oficinas de portfólio · 2026<br><span id="storageMsg">Seu progresso e suas anotações ficam neste navegador, sem login.</span></div>
@@ -164,16 +247,44 @@ try{const raw=JSON.parse(localStorage.getItem(key)||"null");if(raw&&typeof raw==
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){$("storageMsg").textContent="O navegador não permitiu salvar o progresso. As alterações ficam nesta sessão."}}
 function theme(){document.body.dataset.theme=state.theme;$("theme").textContent=state.theme==="dark"?"☀ Tema claro":"☾ Tema escuro";}
 function progress(){const n=[1,2,3].filter(i=>state.done[i]===true).length;$("progress").value=n;$("progressText").textContent=n+" de 3 missões concluídas";navs.forEach(b=>{const i=Number(b.dataset.go);b.querySelector(".tick").textContent=state.done[i]===true?"✓":""});$("finishMessage").hidden=n!==3;}
-function show(i,focus){state.page=i;pages.forEach((p,j)=>p.hidden=j!==i);navs.forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});$("prev").disabled=i===0;$("next").textContent=["Começar oficina →","Continuar →","Continuar →","Explorar desafio opcional →","Voltar ao início"][i];if(focus){$("main").focus({preventScroll:true});window.scrollTo(0,0)}save();}
+function show(i,focus){state.page=i;pages.forEach((p,j)=>p.hidden=j!==i);navs.forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});$("prev").disabled=i===0;$("next").textContent=["Começar oficina →","Continuar →","Continuar →","Explorar desafio opcional →","Voltar ao início"][i];if(i===3)simulate();if(focus){$("main").focus({preventScroll:true});window.scrollTo(0,0)}save();}
 navs.forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.go),true)));
 $("prev").addEventListener("click",()=>show(Math.max(0,state.page-1),true));$("next").addEventListener("click",()=>show(state.page===4?0:state.page+1,true));$("theme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";theme();save()});
 checks.forEach(c=>{c.checked=state.done[c.dataset.done]===true;c.addEventListener("change",()=>{state.done[c.dataset.done]=c.checked;progress();save()})});
 $("reflection").value=state.reflection;$("reflection").addEventListener("input",e=>{state.reflection=e.target.value;save()});
 document.querySelectorAll("[data-quiz]").forEach(q=>{const buttons=[...q.querySelectorAll("[data-answer]")];buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const f=q.querySelector(".feedback");f.classList.toggle("wrong",b.dataset.answer!=="yes");f.textContent=b.dataset.feedback;})})});
-$("titleCenter").addEventListener("change",e=>{$("titleDemo").style.textAlign=e.target.checked?"center":"left"});
-function simulate(){const list=$("demoList");list.style.margin=$("marginCenter").checked?"0 auto":"0";list.style.justifyContent=$("flexCenter").checked?"center":"flex-start";$("previewFrame").style.maxWidth=$("smallScreen").checked?"245px":"560px";}
+
+function updateTitle(){
+  const value=$("titleCenter").checked?"center":"left";
+  $("titleDemo").style.textAlign=value;
+  $("titleCode").textContent="h1 {\n  text-align: "+value+";\n}";
+}
+$("titleCenter").addEventListener("change",updateTitle);
+function simulate(){
+  const margin=$("marginCenter").checked, flex=$("flexCenter").checked, small=$("smallScreen").checked;
+  const list=$("demoList");
+  list.style.margin=margin?"0 auto":"0";
+  list.style.justifyContent=flex?"center":"flex-start";
+  $("previewFrame").style.maxWidth=small?"245px":"560px";
+  $("cardsCode").textContent=["#lista-projetos {","  max-width: 350px;","  display: flex;","  flex-wrap: wrap;","  gap: 8px;",...(margin?["  margin: 0 auto;"]:[]),...(flex?["  justify-content: center;"]:[]),"}"].join("\n");
+  const available=$("previewFrame").clientWidth-16;
+  $("simStatus").textContent=(available>0&&available<=350?"A área disponível é estreita: não sobra espaço para a margem automática.":margin?"O contêiner está centralizado na área disponível.":"O contêiner começa à esquerda.")+" "+(flex?"Os cards estão centralizados em cada linha.":"Os cards começam à esquerda de cada linha.");
+}
 ["marginCenter","flexCenter","smallScreen"].forEach(id=>$(id).addEventListener("change",simulate));
-$("gapSlider").addEventListener("input",e=>{$("gapList").style.gap=e.target.value+"px";$("gapLabel").textContent=e.target.value+"px"});
-theme();progress();simulate();show(state.page,false);
+window.addEventListener("resize",()=>{if(state.page===3)simulate()});
+function updateGap(){
+  const gap=$("gapSlider").value, align=$("cardTextCenter").checked?"center":"left";
+  $("gapList").style.gap=gap+"px";
+  $("gapList").querySelectorAll(".demo-card").forEach(card=>card.style.textAlign=align);
+  $("gapLabel").textContent=gap+"px";
+  $("gapCode").textContent="#lista-projetos {\n  gap: "+gap+"px;\n}\n\n.card-projeto {\n  text-align: "+align+";\n}";
+}
+$("gapSlider").addEventListener("input",updateGap);
+$("cardTextCenter").addEventListener("change",updateGap);
+$("copyFinal").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("finalCss").textContent);$("copyStatus").textContent="Código copiado!";}
+  catch(e){$("copyStatus").textContent="Não foi possível copiar automaticamente. Selecione o código e use Ctrl+C (ou Cmd+C).";}
+});
+theme();progress();updateTitle();updateGap();show(state.page,false);
 })();
 </script></body></html>
