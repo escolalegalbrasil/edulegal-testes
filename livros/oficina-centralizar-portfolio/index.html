@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oficina · Centralizando meu portfólio · EduLegal</title>
+<style>
+*{box-sizing:border-box} :root{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text)}
+body[data-theme=dark]{color-scheme:dark;--bg:#313338;--head:#232428;--side:#2b2d31;--card:#383a40;--soft:#41434a;--selected:#4e5058;--border:#505157;--text:#dbdee1;--title:#f2f3f5;--muted:#b5bac1;--gold:#f4d78c;--green:#a4d1b5;--bad:#f4b9a8;--code:#232428}
+body[data-theme=light]{color-scheme:light;--bg:#fbf8ef;--head:#fffdf8;--side:#f0eee6;--card:#fffdf8;--soft:#efede5;--selected:#e3e1da;--border:#dedcd3;--text:#253832;--title:#173f35;--muted:#626c65;--gold:#896014;--green:#21765e;--bad:#a53c29;--code:#f0eee6}
+[hidden]{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;color:var(--text);background:var(--selected);border:1px solid var(--border);border-radius:8px;padding:9px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.primary{background:#f4d78c;color:#232428;border-color:transparent;font-weight:750}button:disabled{opacity:.5;cursor:default}
+header.top{background:var(--head);border-bottom:1px solid var(--border);padding:14px clamp(18px,4vw,50px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:29px;font-weight:800;letter-spacing:-1.5px;color:var(--title)}.brand span{color:var(--gold)}
+.meta,.eyebrow{font-size:12px;letter-spacing:.07em;font-weight:700;color:var(--muted)}.eyebrow{color:var(--gold);margin:0}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 77px)}
+aside{padding:22px 14px;background:var(--side);border-right:1px solid var(--border)}aside .meta{margin:8px 10px 14px}
+.nav{display:flex;align-items:center;text-align:left;gap:9px;background:transparent;border:0;width:100%;margin:4px 0;font-size:14px;line-height:1.35}
+.nav span:first-child{font-size:11px;color:var(--gold)}.nav[aria-current=step],.nav:hover{background:var(--selected);font-weight:650}.tick{margin-left:auto;color:var(--green)}
+.progress{margin:22px 10px}.progress label{font-size:12px;color:var(--muted)}progress{display:block;width:100%;accent-color:#bfa05b;height:12px;margin-top:8px}
+main{width:100%;max-width:970px;min-width:0;margin:auto;padding:30px clamp(20px,5vw,62px);align-self:start}
+h1,h2,h3{color:var(--title);line-height:1.3}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.035em;margin:7px 0 12px}h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}
+p{margin:9px 0 14px}.lead{font-size:17px;max-width:65ch}.muted{color:var(--muted);font-size:13px}.line{width:45px;height:4px;border-radius:5px;background:var(--gold);margin:16px 0 24px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:17px 0}.panel>p:last-child{margin-bottom:0}
+.stage{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--gold);margin-bottom:5px}.info{background:var(--soft);border-left:3px solid var(--gold);border-radius:6px;padding:12px 15px;margin:14px 0}
+code,pre{font-family:ui-monospace,Consolas,monospace}code{font-size:.91em;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:var(--code);border:1px solid var(--border);padding:15px;border-radius:9px;overflow:auto;font-size:13px;line-height:1.75;margin:10px 0}pre code{background:transparent;padding:0;overflow-wrap:normal}.new{color:var(--gold);font-weight:bold}
+details{border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin:10px 0;background:var(--soft)}summary{cursor:pointer;color:var(--gold);font-weight:650}details p:last-child{margin-bottom:0}
+ol{padding-left:24px}li{margin:7px 0}.choices,.controls,.pager{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.choices button{text-align:left}.choices button[aria-pressed=true]{border-color:var(--gold)}.feedback{min-height:1.5em;color:var(--green);font-size:14px;margin-top:8px}.feedback.wrong{color:var(--bad)}
+.check{display:flex;align-items:flex-start;gap:11px;margin:12px 0;background:var(--soft);padding:13px;border-radius:8px;cursor:pointer}.check input{width:17px;height:17px;flex-shrink:0;margin-top:5px;accent-color:#bfa05b}
+.preview{background:#000;color:#fff;border:1px solid #6a6a6a;border-radius:9px;padding:12px;margin:12px 0;overflow:hidden;font-family:"Comic Sans MS","Comic Sans",cursive}
+.preview .demo-title{font-size:21px;color:#e0e0e0;margin:0 0 12px;font-weight:bold}
+.demo-list{max-width:350px;display:flex;flex-wrap:wrap;gap:8px;outline:1px dashed #e0bd72;outline-offset:3px;margin:0}
+.demo-card{width:100px;max-width:100%;padding:8px 5px;border:3px solid #707070;border-radius:9px;background:white;color:black;font-size:12px;min-height:55px;overflow-wrap:anywhere}
+.demo-card strong{display:block}.preview-frame{width:100%;max-width:560px;margin:0 auto}.controls label{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:6px;padding:7px 10px;font-size:13px;cursor:pointer}.controls input{accent-color:#bfa05b}
+.controls input[type=range]{width:115px}.quiz{margin-top:16px}.pager{justify-content:space-between;margin:25px 0}.footer{color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:15px;margin-top:30px}textarea{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--code);color:var(--text);padding:10px;resize:vertical}
+.skip{position:absolute;top:-90px;left:10px;background:#f4d78c;color:#232428;padding:10px;z-index:10}.skip:focus{top:6px}
+@media(max-width:760px){.shell{display:block}aside{border:0;border-bottom:1px solid var(--border);padding:12px}.navs{display:flex;overflow-x:auto;gap:5px}.nav{width:auto;white-space:nowrap;flex-shrink:0}aside>.meta{display:none}.progress{margin:8px}main{padding:20px 16px}.panel{padding:15px}.top .meta{display:none}}
+@media print{aside,header.top,.pager,.footer button,.controls,.choices{display:none}.shell{display:block}main{max-width:none}.chapter[hidden]{display:block!important}.chapter{break-before:page}.chapter:first-child{break-before:auto}}
+</style></head>
+<body data-theme="dark">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top"><div class="brand">edu<span>Legal.</span></div><div class="meta">ESCOLA LEGAL · HTML &amp; CSS · PORTFÓLIO</div><button id="theme" type="button">☀ Tema claro</button></header>
+<div class="shell"><aside><p class="meta">OFICINA · CSS</p><nav class="navs" aria-label="Etapas">
+<button class="nav" type="button" data-go="0"><span>00</span>Meu objetivo<span class="tick"></span></button>
+<button class="nav" type="button" data-go="1"><span>01</span>Revisar meu CSS<span class="tick"></span></button>
+<button class="nav" type="button" data-go="2"><span>02</span>Centralizar o título<span class="tick"></span></button>
+<button class="nav" type="button" data-go="3"><span>03</span>Centralizar os cards<span class="tick"></span></button>
+<button class="nav" type="button" data-go="4"><span>+</span>Desafio opcional<span class="tick"></span></button>
+</nav><div class="progress"><label id="progressText" for="progress">0 de 3 missões concluídas</label><progress id="progress" max="3" value="0"></progress></div><p class="muted">Experimente, observe e faça uma alteração de cada vez.</p></aside>
+<main id="main" tabindex="-1">
+<section class="chapter" data-chapter="0">
+<p class="eyebrow">OFICINA · 15–25 MINUTOS (NO SEU RITMO)</p><h1>Centralizando meu portfólio</h1><div class="line"></div>
+<p class="lead">Você já tem cards de projetos. Agora vai organizar sua página para que o título e os cards fiquem centralizados, sem perder o estilo que você criou.</p>
+<div class="panel"><h2>Como queremos que fique?</h2><div class="preview"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" style="margin:0 auto;justify-content:center;outline:none"><div class="demo-card"><strong>Projeto 1</strong>Meu jogo</div><div class="demo-card"><strong>Projeto 2</strong>Meu site</div><div class="demo-card"><strong>Projeto 3</strong>Minha ideia</div><div class="demo-card"><strong>Projeto 4</strong>Minha criação</div></div></div><p class="muted">Miniatura ilustrativa. As cores, os textos e a quantidade de cards do seu portfólio podem ser diferentes.</p></div>
+<div class="panel"><h2>O que você vai aprender</h2><p>Revisar as chaves do CSS, centralizar texto, centralizar um contêiner e distribuir seus cards com Flexbox.</p><div class="info">Você vai trabalhar no CSS do seu portfólio, não no HTML nem no JavaScript. Se estiver no CodePen, use o painel CSS. Se estiver usando arquivos, abra o arquivo de estilos que seu HTML já utiliza.</div><p>Antes de começar, guarde uma cópia do seu CSS atual para poder recuperar seu trabalho se precisar.</p></div>
+</section>
+<section class="chapter" data-chapter="1" hidden>
+<p class="eyebrow">MISSÃO 1 · REVISAR</p><h1>Preparando meu CSS</h1><div class="line"></div>
+<div class="panel"><div class="stage">ENTENDA</div><h2>Cada regra tem um começo e um fim</h2><p>Um seletor, como <code>body</code>, indica o elemento que queremos modificar. As chaves <code>{</code> e <code>}</code> delimitam as propriedades dessa regra.</p><pre><code>body {
+  background: black;
+  color: white;
+}</code></pre><p>No seu CSS, a regra do <code>body</code> precisa terminar antes de começar a regra <code>.card-projeto</code>. Também escrevemos <code>16px</code> sem espaço entre o número e a unidade.</p></div>
+<div class="panel"><div class="stage">EXPERIMENTE · NO SEU PORTFÓLIO</div><h2>Revise o começo e o final do código</h2><ol><li>Localize a regra <code>body</code>. Corrija o padding e feche a chave antes de <code>.card-projeto</code>.</li><li>Se todo o CSS estiver repetido, deixe apenas uma cópia das regras repetidas. Preserve outras regras diferentes que você tenha criado.</li><li>Na regra dos cards, escreva <code>border: 7px solid #707070;</code>, com os espaços entre os valores.</li><li>Se existir no final do código a linha solta mostrada abaixo, apague somente essa linha inválida.</li></ol>
+<pre><code>. max-width: 520px; margin: 24px auto; }</code></pre>
+<details><summary>Pista 1 · Onde termina o body?</summary><p>Encontre a linha <code>padding: 16 px;</code>. Corrija para <code>padding: 16px;</code> e coloque a chave de fechamento na próxima linha.</p></details>
+<details><summary>Pista 2 · Compare o trecho corrigido</summary><pre><code>body {
+  background: black;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  color: white;
+  padding: 16px;
+}
+
+.card-projeto {
+  /* As propriedades dos cards ficam aqui. */
+}</code></pre><p>O comentário mostra a posição da regra. Mantenha todas as propriedades dos seus cards; não substitua a regra real pelo exemplo vazio.</p></details>
+<details><summary>Apoio extra · Ver o CSS corrigido desta oficina</summary><p>Esta é a versão do CSS que estamos revisando, ainda sem as três propriedades novas de centralização. Compare com o seu código; não apague estilos de outras partes do seu projeto.</p><pre><code>body {
+  background: black;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  color: white;
+  padding: 16px;
+}
+
+.card-projeto {
+  display: block;
+  background: white;
+  color: black;
+  padding: 16px;
+  margin-bottom: 0px;
+  width: 250px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 7px solid #707070;
+}
+
+#lista-projetos {
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+h1 {
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  color: #E0E0E0;
+}
+
+.card-projeto:hover {
+  background: #E0E0E0;
+}
+
+.card-projeto:focus-visible {
+  background: #fff4cc;
+}</code></pre></details></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>O fundo continua preto e os cards continuam brancos? O CSS tem uma regra <code>body</code> fechada corretamente?</p><div class="quiz" data-quiz><h3>Qual valor de padding está correto?</h3><div class="choices"><button type="button" data-answer="no" data-feedback="O espaço separa o número da unidade. Tente a outra opção.">16 px</button><button type="button" data-answer="yes" data-feedback="Isso! O número e a unidade ficam juntos.">16px</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="1">Revisei o CSS e confirmei que o portfólio continua funcionando.</label></div>
+</section>
+<section class="chapter" data-chapter="2" hidden>
+<p class="eyebrow">MISSÃO 2 · TÍTULO</p><h1>Colocando o título no centro</h1><div class="line"></div>
+<div class="panel"><div class="stage">ENTENDA</div><h2>Alinhamento do texto</h2><p><code>text-align: center;</code> centraliza o texto dentro do elemento. Como o seu título é um <code>h1</code>, vamos adicionar essa propriedade à regra que já existe.</p></div>
+<div class="panel"><div class="stage">EXPERIMENTE</div><h2>Teste antes de modificar seu projeto</h2><div class="controls"><label><input id="titleCenter" type="checkbox">text-align: center</label></div><div class="preview"><div id="titleDemo" class="demo-title">Meus projetos</div></div><p class="muted">Marque e desmarque a opção. O texto muda de posição sem mudar de tamanho.</p><h3>Agora, no CSS do seu portfólio</h3><ol><li>Encontre a regra <code>h1</code>.</li><li>Antes da chave de fechamento, acrescente a linha destacada.</li></ol><pre><code>h1 {
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  color: #E0E0E0;
+  <span class="new">text-align: center;</span>
+}</code></pre><details><summary>Pista 1 · Preciso criar outro h1?</summary><p>Não. Acrescente a propriedade à regra <code>h1</code> que já existe no CSS.</p></details><details><summary>Pista 2 · O título não mudou?</summary><p>Veja se o título realmente é um elemento &lt;h1&gt; no HTML, se a propriedade está dentro das chaves e se o CSS que você está editando está ligado à página.</p></details></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>Seu título ficou centralizado? Os cards ainda podem estar à esquerda. Vamos cuidar deles na próxima missão.</p><div class="quiz" data-quiz><h3>Qual propriedade você usou para centralizar o texto?</h3><div class="choices"><button type="button" data-answer="yes" data-feedback="Certo! text-align alinha o conteúdo de texto.">text-align</button><button type="button" data-answer="no" data-feedback="gap controla o espaço entre itens em um layout flex ou grid.">gap</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="2">Meu título ficou centralizado no meu portfólio.</label></div>
+</section>
+<section class="chapter" data-chapter="3" hidden>
+<p class="eyebrow">MISSÃO 3 · CARDS</p><h1>Centralizando meus cards</h1><div class="line"></div>
+<div class="panel"><div class="stage">ENTENDA</div><h2>O contêiner e os itens são coisas diferentes</h2><p>O <code>#lista-projetos</code> é o contêiner que reúne os cards. Cada <code>.card-projeto</code> é um item. Como você já usa <code>display: flex;</code>, pode organizar os itens com <code>justify-content</code>.</p><p><code>margin: 0 auto;</code> centraliza horizontalmente o contêiner, quando ele é mais estreito que o espaço disponível. Já <code>justify-content: center;</code> centraliza os cards dentro de cada linha do contêiner.</p></div>
+<div class="panel"><div class="stage">EXPERIMENTE</div><h2>Laboratório: o que cada propriedade faz?</h2><div class="controls"><label><input id="marginCenter" type="checkbox">margin: 0 auto</label><label><input id="flexCenter" type="checkbox">justify-content: center</label><label><input id="smallScreen" type="checkbox">Tela estreita</label></div><div class="preview" id="cardsPreview"><div class="preview-frame" id="previewFrame"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" id="demoList"><div class="demo-card"><strong>Projeto 1</strong>Jogo</div><div class="demo-card"><strong>Projeto 2</strong>Site</div><div class="demo-card"><strong>Projeto 3</strong>Arte</div><div class="demo-card"><strong>Projeto 4</strong>Ideia</div><div class="demo-card"><strong>Projeto 5</strong>Criação</div></div></div></div><p class="muted">O tracejado amarelo mostra os limites do contêiner. Os tamanhos foram reduzidos para esta demonstração. Em uma tela que já é mais estreita que o limite do contêiner, a margem automática pode não produzir mudança visível.</p><ol><li>Marque somente <strong>margin</strong>: veja o contêiner mudar de posição quando há espaço.</li><li>Desmarque margin e marque somente <strong>justify-content</strong>: veja os cards se organizarem dentro do contêiner.</li><li>Marque as duas opções. Teste também a tela estreita.</li></ol><h3>Agora, no CSS do seu portfólio</h3><p>Encontre <code>#lista-projetos</code> e acrescente as duas linhas destacadas dentro das chaves. Não coloque essas propriedades em <code>.card-projeto</code>.</p><pre><code>#lista-projetos {
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  <span class="new">justify-content: center;</span>
+  <span class="new">margin: 0 auto;</span>
+}</code></pre><details><summary>Pista 1 · Para que serve o #?</summary><p>O símbolo # seleciona um ID do HTML. O contêiner deve ter o atributo <code>id="lista-projetos"</code>. Não precisa ser um elemento &lt;div&gt;; pode ser um &lt;main&gt; ou &lt;section&gt;, por exemplo.</p></details><details><summary>Pista 2 · Veja a estrutura de exemplo</summary><pre><code>&lt;h1&gt;Meus projetos&lt;/h1&gt;
+&lt;main id="lista-projetos"&gt;
+  &lt;article class="card-projeto"&gt;Projeto 1&lt;/article&gt;
+  &lt;article class="card-projeto"&gt;Projeto 2&lt;/article&gt;
+&lt;/main&gt;</code></pre><p>Não substitua o seu HTML por este exemplo. Se seus cards são criados pelo JavaScript, eles também precisam ficar dentro do contêiner.</p></details><details><summary>Apoio extra · Algo não centralizou?</summary><p>Confirme se os cards aparecem dentro do elemento com ID lista-projetos, se a regra tem display: flex e se as duas propriedades novas estão dentro das chaves. Procure regras repetidas que possam sobrescrever essas propriedades. Se a tela for estreita, aumente a largura da prévia para observar melhor a margem automática.</p></details></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><p>Reduza e aumente a largura da janela ou do painel de resultado do CodePen. Quando não houver espaço para mais um card, ele deve passar à próxima linha, graças ao <code>flex-wrap: wrap;</code>. A última linha também fica centralizada.</p><div class="quiz" data-quiz><h3>Qual propriedade centraliza os cards dentro de cada linha?</h3><div class="choices"><button type="button" data-answer="no" data-feedback="Essa regra centraliza o contêiner quando há espaço sobrando.">margin: 0 auto;</button><button type="button" data-answer="yes" data-feedback="Exatamente! Com flex na direção padrão, justify-content distribui os itens na horizontal.">justify-content: center;</button></div><div class="feedback" role="status"></div></div><label class="check"><input type="checkbox" data-done="3">Meu título e meus cards estão centralizados, e testei uma janela mais estreita.</label><div class="info" id="finishMessage" hidden>Você concluiu as três missões! Agora pode continuar seu portfólio ou explorar o desafio opcional.</div></div>
+</section>
+<section class="chapter" data-chapter="4" hidden>
+<p class="eyebrow">EXPANSÃO · OPCIONAL</p><h1>Deixando meu portfólio com a minha cara</h1><div class="line"></div>
+<div class="panel"><div class="stage">ENTENDA E EXPERIMENTE</div><h2>O espaço entre os cards</h2><p>Você já usa <code>gap: 20px;</code>. Essa propriedade controla a distância entre os cards, tanto na horizontal quanto entre as linhas. Experimente mudar o valor, observe e escolha o que combina com o seu projeto.</p><div class="controls"><label for="gapSlider">Espaço na miniatura: <strong id="gapLabel">8px</strong></label><input id="gapSlider" type="range" min="0" max="24" value="8" step="2"></div><div class="preview"><div class="demo-title" style="text-align:center">Meus projetos</div><div class="demo-list" id="gapList" style="margin:0 auto;justify-content:center;outline:none"><div class="demo-card"><strong>Projeto 1</strong>Jogo</div><div class="demo-card"><strong>Projeto 2</strong>Site</div><div class="demo-card"><strong>Projeto 3</strong>Arte</div><div class="demo-card"><strong>Projeto 4</strong>Ideia</div></div></div><p class="muted">Os valores do laboratório são menores porque ele é uma miniatura.</p><p>Teste, por exemplo, <code>gap: 12px;</code>, depois <code>gap: 28px;</code> na regra <code>#lista-projetos</code>. Use apenas um valor por vez.</p><h3>Quer centralizar o texto dentro dos cards também?</h3><p>Se gostar desse efeito, acrescente <code>text-align: center;</code> à regra <code>.card-projeto</code>. Isso centraliza o texto dentro dos cards; não altera a posição dos próprios cards.</p><p>Se preferir textos alinhados à esquerda, mantenha como está. Não existe uma única aparência correta.</p></div>
+<div class="panel"><div class="stage">OBSERVE E CONFIRA</div><h2>Teste seu resultado</h2><p>Observe uma tela larga e uma tela estreita. O <code>max-width: 100%;</code> que você já tem nos cards permite que eles encolham quando o espaço do contêiner é menor que 250px. Com <code>box-sizing: border-box;</code>, a largura inclui a borda e o padding. Se algum conteúdo muito longo ultrapassar o card, revise o texto.</p><label for="reflection">Que mudança você mais gostou? Por quê? <span class="muted">(opcional)</span></label><textarea id="reflection" rows="3" placeholder="Escreva aqui, se quiser."></textarea><label class="check"><input type="checkbox" data-done="4">Experimentei um novo espaçamento ou alinhamento e escolhi meu estilo.</label></div>
+</section>
+<div class="pager"><button id="prev" type="button">← Voltar</button><button class="primary" id="next" type="button">Começar oficina →</button></div>
+<div class="footer">EduLegal · Escola Legal · Oficinas de portfólio · 2026<br><span id="storageMsg">Seu progresso e suas anotações ficam neste navegador, sem login.</span></div>
+</main></div>
+<script>
+(function(){
+"use strict";
+const key="edulegal-oficina-centralizar-portfolio-v1";
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll("[data-chapter]")];
+const navs=[...document.querySelectorAll("[data-go]")];
+const checks=[...document.querySelectorAll("[data-done]")];
+let state={page:0,theme:"dark",done:{},reflection:""};
+try{const raw=JSON.parse(localStorage.getItem(key)||"null");if(raw&&typeof raw==="object"){if(Number.isInteger(raw.page)&&raw.page>=0&&raw.page<pages.length)state.page=raw.page;if(raw.theme==="light")state.theme="light";if(raw.done&&typeof raw.done==="object")state.done=raw.done;if(typeof raw.reflection==="string")state.reflection=raw.reflection;}}catch(e){$("storageMsg").textContent="Não foi possível carregar o progresso salvo. Você pode continuar a oficina.";}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){$("storageMsg").textContent="O navegador não permitiu salvar o progresso. As alterações ficam nesta sessão."}}
+function theme(){document.body.dataset.theme=state.theme;$("theme").textContent=state.theme==="dark"?"☀ Tema claro":"☾ Tema escuro";}
+function progress(){const n=[1,2,3].filter(i=>state.done[i]===true).length;$("progress").value=n;$("progressText").textContent=n+" de 3 missões concluídas";navs.forEach(b=>{const i=Number(b.dataset.go);b.querySelector(".tick").textContent=state.done[i]===true?"✓":""});$("finishMessage").hidden=n!==3;}
+function show(i,focus){state.page=i;pages.forEach((p,j)=>p.hidden=j!==i);navs.forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});$("prev").disabled=i===0;$("next").textContent=["Começar oficina →","Continuar →","Continuar →","Explorar desafio opcional →","Voltar ao início"][i];if(focus){$("main").focus({preventScroll:true});window.scrollTo(0,0)}save();}
+navs.forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.go),true)));
+$("prev").addEventListener("click",()=>show(Math.max(0,state.page-1),true));$("next").addEventListener("click",()=>show(state.page===4?0:state.page+1,true));$("theme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";theme();save()});
+checks.forEach(c=>{c.checked=state.done[c.dataset.done]===true;c.addEventListener("change",()=>{state.done[c.dataset.done]=c.checked;progress();save()})});
+$("reflection").value=state.reflection;$("reflection").addEventListener("input",e=>{state.reflection=e.target.value;save()});
+document.querySelectorAll("[data-quiz]").forEach(q=>{const buttons=[...q.querySelectorAll("[data-answer]")];buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const f=q.querySelector(".feedback");f.classList.toggle("wrong",b.dataset.answer!=="yes");f.textContent=b.dataset.feedback;})})});
+$("titleCenter").addEventListener("change",e=>{$("titleDemo").style.textAlign=e.target.checked?"center":"left"});
+function simulate(){const list=$("demoList");list.style.margin=$("marginCenter").checked?"0 auto":"0";list.style.justifyContent=$("flexCenter").checked?"center":"flex-start";$("previewFrame").style.maxWidth=$("smallScreen").checked?"245px":"560px";}
+["marginCenter","flexCenter","smallScreen"].forEach(id=>$(id).addEventListener("change",simulate));
+$("gapSlider").addEventListener("input",e=>{$("gapList").style.gap=e.target.value+"px";$("gapLabel").textContent=e.target.value+"px"});
+theme();progress();simulate();show(state.page,false);
+})();
+</script></body></html>
